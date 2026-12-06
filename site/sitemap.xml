@@ -12,28 +12,35 @@
   <url><loc>https://riemann.http.nyc/p/eirrational</loc></url>
   <url><loc>https://riemann.http.nyc/p/fermat</loc></url>
   <url><loc>https://riemann.http.nyc/p/lagrange</loc></url>
+  <url><loc>https://riemann.http.nyc/p/cauchy</loc></url>
+  <url><loc>https://riemann.http.nyc/p/eisenstein</loc></url>
   <url><loc>https://riemann.http.nyc/p/finitefields</loc></url>
   <url><loc>https://riemann.http.nyc/p/cyclicunits</loc></url>
   <url><loc>https://riemann.http.nyc/p/frobenius</loc></url>
   <url><loc>https://riemann.http.nyc/p/reedsolomon</loc></url>
   <url><loc>https://riemann.http.nyc/p/dvir</loc></url>
   <url><loc>https://riemann.http.nyc/p/primes3mod4</loc></url>
+  <url><loc>https://riemann.http.nyc/p/quadraticreciprocity</loc></url>
   <url><loc>https://riemann.http.nyc/p/euler</loc></url>
   <url><loc>https://riemann.http.nyc/p/chebyshev</loc></url>
   <url><loc>https://riemann.http.nyc/p/triples</loc></url>
   <url><loc>https://riemann.http.nyc/p/flt4</loc></url>
   <url><loc>https://riemann.http.nyc/p/vonmangoldt</loc></url>
+  <url><loc>https://riemann.http.nyc/p/vonkoch</loc></url>
   <url><loc>https://riemann.http.nyc/p/landau</loc></url>
   <url><loc>https://riemann.http.nyc/p/stepanov</loc></url>
   <url><loc>https://riemann.http.nyc/p/gaussianprimes</loc></url>
+  <url><loc>https://riemann.http.nyc/p/flt3</loc></url>
   <url><loc>https://riemann.http.nyc/p/theta</loc></url>
   <url><loc>https://riemann.http.nyc/p/mertens</loc></url>
   <url><loc>https://riemann.http.nyc/p/heat</loc></url>
+  <url><loc>https://riemann.http.nyc/p/burgers</loc></url>
   <url><loc>https://riemann.http.nyc/p/energy</loc></url>
   <url><loc>https://riemann.http.nyc/p/vorticity2d</loc></url>
   <url><loc>https://riemann.http.nyc/p/stretching3d</loc></url>
   <url><loc>https://riemann.http.nyc/p/besicovitch</loc></url>
   <url><loc>https://riemann.http.nyc/p/cordoba</loc></url>
+  <url><loc>https://riemann.http.nyc/p/hairbrush</loc></url>
   <url><loc>https://riemann.http.nyc/p/flt</loc></url>
   <url><loc>https://riemann.http.nyc/p/langlands</loc></url>
   <url><loc>https://riemann.http.nyc/p/rh</loc></url>

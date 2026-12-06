@@ -11,18 +11,24 @@ import halting from './theorems/halting.js';
 import eirrational from './theorems/eirrational.js';
 import fermat from './theorems/fermat.js';
 import lagrange from './theorems/lagrange.js';
+import cauchy from './theorems/cauchy.js';
+import eisenstein from './theorems/eisenstein.js';
+import quadraticreciprocity from './theorems/quadraticreciprocity.js';
 import primes3mod4 from './theorems/primes3mod4.js';
 import euler from './theorems/euler.js';
 import chebyshev from './theorems/chebyshev.js';
 import triples from './theorems/triples.js';
 import flt4 from './theorems/flt4.js';
 import vonmangoldt from './theorems/vonmangoldt.js';
+import vonkoch from './theorems/vonkoch.js';
 import landau from './theorems/landau.js';
 import stepanov from './theorems/stepanov.js';
 import gaussianprimes from './theorems/gaussianprimes.js';
+import flt3 from './theorems/flt3.js';
 import theta from './theorems/theta.js';
 import mertens from './theorems/mertens.js';
 import heat from './theorems/heat.js';
+import burgers from './theorems/burgers.js';
 import energy from './theorems/energy.js';
 import vorticity2d from './theorems/vorticity2d.js';
 import stretching3d from './theorems/stretching3d.js';
@@ -37,6 +43,7 @@ import reedsolomon from './theorems/reedsolomon.js';
 import galois from './theorems/galois.js';
 import besicovitch from './theorems/besicovitch.js';
 import cordoba from './theorems/cordoba.js';
+import hairbrush from './theorems/hairbrush.js';
 import dvir from './theorems/dvir.js';
 import kakeya from './theorems/kakeya.js';
 
@@ -45,9 +52,9 @@ export { concepts, conceptById } from './concepts.js';
 // through, proving what fits and citing the rest.
 export const theorems = [
   pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting,
-  eirrational, fermat, lagrange, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
-  primes3mod4, euler, chebyshev,
-  triples, flt4, vonmangoldt, landau, stepanov, gaussianprimes, theta, mertens, heat, energy, vorticity2d, stretching3d, besicovitch, cordoba,
+  eirrational, fermat, lagrange, cauchy, eisenstein, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
+  primes3mod4, quadraticreciprocity, euler, chebyshev,
+  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, heat, burgers, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
   flt, langlands, rh, navierstokes, galois, kakeya,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
@@ -55,12 +62,14 @@ export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
 export const labels = {
   pythagoras: 'Pythagoras', sqrt2: '√2', euclid: 'Primes never end', fta: 'Factoring',
   cantor: 'Diagonal', cantorpower: 'Power set', halting: 'Halting', eirrational: 'e',
-  fermat: "Fermat's little", lagrange: 'Lagrange', primes3mod4: '3 mod 4', euler: 'Σ 1/p',
-  chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', vonmangoldt: 'ζ′/ζ', landau: 'Landau', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
-  heat: 'Heat', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
+  fermat: "Fermat's little", lagrange: 'Lagrange', cauchy: 'Cauchy', eisenstein: 'Eisenstein',
+  primes3mod4: '3 mod 4', quadraticreciprocity: 'Reciprocity', euler: 'Σ 1/p',
+  chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', flt3: 'n = 3',
+  vonmangoldt: 'ζ′/ζ', vonkoch: 'ψ → π', landau: 'Landau', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
+  heat: 'Heat', burgers: 'Burgers', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
   flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes',
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',
-  galois: 'Galois', besicovitch: 'Needle', cordoba: 'Plane Kakeya', dvir: 'Dvir', kakeya: 'Kakeya',
+  galois: 'Galois', besicovitch: 'Needle', cordoba: 'Plane Kakeya', hairbrush: 'Hairbrush', dvir: 'Dvir', kakeya: 'Kakeya',
 };
 
 // Destinations: the roadmaps. Every other proof is a building block on the way

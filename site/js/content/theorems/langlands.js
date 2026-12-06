@@ -82,6 +82,7 @@ export default {
 
 A rule of this shape, where how a polynomial factors mod $p$ is decided by a congruence condition on $p$, is called a **reciprocity law**. Gauss found eight proofs of this one; the search for higher reciprocity laws drove algebraic number theory for the next 150 years.`,
       concepts: ['qr'],
+      subpaths: ['quadraticreciprocity'],
       check: {
         prompt: r`Does $x^2 \equiv 5$ have a solution mod $29$?`,
         options: [r`Yes, since $29 \equiv -1 \pmod 5$`, r`No, since $29 \equiv 1 \pmod 4$`, r`You have to try all $29$ values of $x$`],
@@ -98,6 +99,7 @@ A rule of this shape, where how a polynomial factors mod $p$ is decided by a con
 
 Class field theory is the full abelian reciprocity law: every abelian Galois group is described by congruence conditions. In Langlands's language, these conditions are characters $\chi : (\mathbb Z/N)^\times \to \mathbb C^\times$, the "automorphic forms for $\mathrm{GL}_1$", and their $L$-functions $\sum \chi(n) n^{-s}$ are Dirichlet's, the same ones from the primes-in-progressions proof.`,
       concepts: ['modular', 'groups'],
+      subpaths: ['cyclicunits'],
     },
     {
       title: 'When they are not: a cubic and a q-series',
@@ -128,6 +130,7 @@ What a congruence can't see, a modular form can. Langlands's insight was that th
 
 Wiles's own starting point was a piece of functoriality: the Langlands–Tunnell theorem, which makes the mod-3 representation of the curve modular. Khare and Wintenberger later proved Serre's modularity conjecture: every odd, irreducible 2-dimensional mod-$p$ representation comes from a modular form.`,
       concepts: ['curves'],
+      subpaths: ['flt'],
     },
     {
       title: "Langlands's conjectures",
@@ -180,6 +183,7 @@ The step from "each symmetric power $L$-function is analytic and non-zero on $\o
 
 **And the Riemann Hypothesis.** The generalised Riemann Hypothesis is expected for every automorphic $L$-function, the whole right-hand column of the dictionary. Reporting on the November 2026 Lean proof of RH (see the Riemann Hypothesis roadmap) quotes Terence Tao's preliminary reading that it appears to use the full power of modern developments on the Langlands program and arithmetic geometry. If that holds up, the program that began with Gauss's reciprocity law will have supplied the tools for Riemann's problem.`,
       concepts: [],
+      subpaths: ['rh'],
     },
   ],
   takeaway: r`Reciprocity laws say that how equations behave mod $p$ is governed by analysis. Langlands conjectured one dictionary for all of them, organised by $L$-functions and symmetry groups; Fermat's Last Theorem and Sato–Tate are entries already proved.`,

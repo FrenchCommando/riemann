@@ -6,21 +6,21 @@ Build up to a great theorem, one complete proof at a time. You pick a destinatio
 
 | Destination | Path |
 |---|---|
-| Fermat's Last Theorem | Pythagoras → √2 → Fundamental Theorem of Arithmetic → all Pythagorean triples → Fermat for n = 4 → Wiles |
-| The Langlands program | the Fermat path, plus primes, Fermat's Little Theorem, Lagrange, primes ≡ 3 mod 4 |
-| The Riemann Hypothesis | Euclid → FTA → Euler's product → Chebyshev → von Mangoldt → RH (with subpaths: Theta & ξ, ζ(1+it) ≠ 0, Landau, ℤ[i] primes, Stepanov) |
-| Navier–Stokes | Pythagoras → heat equation (viscosity smooths) → energy identity and scaling → 2D vorticity bound → 3D vortex stretching → the blow-up question |
-| Galois theory | FTA → Fermat's Little Theorem → Lagrange → the field of bytes 𝔽₂₅₆ → primitive elements → Frobenius (QR format strip) → Reed–Solomon (QR codes) → no formula for the quintic |
-| The Kakeya conjecture | Pythagoras → Kakeya sets of tiny area (Perron trees) → Córdoba: planar Kakeya sets are 2-dimensional; FTA → 𝔽₂₅₆ → Dvir's finite-field Kakeya → Wang–Zahl in 3D |
+| Fermat's Last Theorem | Pythagoras → √2 → Fundamental Theorem of Arithmetic → all Pythagorean triples → Fermat for n = 4 → Wiles (with subpaths: n = 3 in ℤ[ω], ℤ[i] primes, Stepanov, Langlands) |
+| The Langlands program | the Fermat path, plus primes, Fermat's Little Theorem, Lagrange, primes ≡ 3 mod 4 (with subpaths: quadratic reciprocity, primitive elements, Fermat, RH) |
+| The Riemann Hypothesis | Euclid → FTA → Euler's product → Chebyshev → von Mangoldt → RH (with subpaths: Theta & ξ, ζ(1+it) ≠ 0, ψ → π, Landau, ℤ[i] primes, Stepanov) |
+| Navier–Stokes | Pythagoras → heat equation (viscosity smooths) → energy identity and scaling → 2D vorticity bound → 3D vortex stretching → the blow-up question (with subpath: Burgers' equation) |
+| Galois theory | FTA → Fermat's Little Theorem → Lagrange → the field of bytes 𝔽₂₅₆ → primitive elements → Frobenius (QR format strip) → Reed–Solomon (QR codes) → no formula for the quintic (with subpaths: Eisenstein's criterion, Cauchy's theorem) |
+| The Kakeya conjecture | Pythagoras → Kakeya sets of tiny area (Perron trees) → Córdoba: planar Kakeya sets are 2-dimensional; FTA → 𝔽₂₅₆ → Dvir's finite-field Kakeya → Wang–Zahl in 3D (with subpath: Wolff's hairbrush) |
 
 A path is the destination plus everything it builds on (`requiresTheorems`, transitively), in catalogue order. Proofs on no path (Cantor, halting, e) stay available under "All proofs".
 
-**32 proofs and 6 destination roadmaps**
+**39 proofs and 6 destination roadmaps**
 - *Geometry:* Pythagorean theorem (rearrangement, similar triangles, vectors) · Kakeya sets of tiny area (Perron trees, computed by `perronTree` in `besicovitch.js`)
-- *Number theory:* √2 irrational · infinitely many primes · Fundamental Theorem of Arithmetic · Fermat's Little Theorem · infinitely many primes ≡ 3 (mod 4) · Euler's ∑1/p diverges · Chebyshev's bound π(x) ≳ x/log x · all Pythagorean triples · Fermat for n = 4 (infinite descent) · −ζ′/ζ = ∑Λ(n)n⁻ˢ · Landau's theorem (one-sided bounds exclude zeros) · inert and split primes in ℤ[i] · Mertens' trick (ζ(1 + it) ≠ 0)
+- *Number theory:* √2 irrational · infinitely many primes · Fundamental Theorem of Arithmetic · Fermat's Little Theorem · infinitely many primes ≡ 3 (mod 4) · quadratic reciprocity (Gauss's lemma and Eisenstein's rectangle) · Euler's ∑1/p diverges · Chebyshev's bound π(x) ≳ x/log x · all Pythagorean triples · Fermat for n = 4 (infinite descent) · Fermat for n = 3 (Eisenstein integers ℤ[ω]) · −ζ′/ζ = ∑Λ(n)n⁻ˢ · partial summation (ψ(x) to π(x) and zero-free regions) · Landau's theorem (one-sided bounds exclude zeros) · inert and split primes in ℤ[i] · Mertens' trick (ζ(1 + it) ≠ 0)
 - *Sets & logic:* Cantor's diagonal (ℝ uncountable) · Cantor's theorem (|P(S)| > |S|) · halting problem
-- *Analysis:* e is irrational · Jacobi's theta function and Riemann's functional equation · the heat equation smooths · Navier–Stokes energy identity and scaling · 2D flows stay smooth (vorticity) · 3D vortex stretching and the Beale–Kato–Majda criterion · Kakeya sets in the plane are 2-dimensional (Córdoba's L² argument)
-- *Algebra:* Lagrange's theorem (→ Euler's theorem, a second proof of Fermat) · a field with 256 elements · every finite field has a primitive element · Frobenius and the QR format strip · Reed–Solomon codes (with a real, scannable QR code drawn by `content/qrcode.js`) · Dvir's finite-field Kakeya bound (polynomial method) · Stepanov's method (√p bounds over 𝔽_p) · roadmap: Galois theory and the quintic
+- *Analysis:* e is irrational · Jacobi's theta function and Riemann's functional equation · the heat equation smooths · Burgers' equation (finite-time shock vs Cole–Hopf viscosity) · Navier–Stokes energy identity and scaling · 2D flows stay smooth (vorticity) · 3D vortex stretching and the Beale–Kato–Majda criterion · Kakeya sets in the plane are 2-dimensional (Córdoba's L² argument) · Wolff's hairbrush (dimension 5/2 in 3D)
+- *Algebra:* Lagrange's theorem (→ Euler's theorem, a second proof of Fermat) · Cauchy's theorem on groups (McKay's counting proof) · Eisenstein's irreducibility criterion (Gauss's lemma) · a field with 256 elements · every finite field has a primitive element · Frobenius and the QR format strip · Reed–Solomon codes (with a real, scannable QR code drawn by `content/qrcode.js`) · Dvir's finite-field Kakeya bound (polynomial method) · Stepanov's method (√p bounds over 𝔽_p) · roadmap: Galois theory and the quintic
 - *Frontiers (roadmaps):* Fermat's Last Theorem · the Langlands program · the Riemann Hypothesis · Navier–Stokes existence and smoothness · the Kakeya conjecture
 
 A **roadmap** (`kind: 'roadmap'`, with a `tagline` and `status` for its destination card) maps a proof too long to walk through: it works out what fits and marks the rest `cited`, with a source line, and lists `sources` at the end. Any step can also declare `subpaths: ['id', …]` to branch into deeper standalone proofs on demand (with a return breadcrumb back to the parent step). The RH, Navier–Stokes and Kakeya roadmaps end with the status of the 2026 claims (RH updated for late Nov 2026; Navier–Stokes and Kakeya as of 24–25 Nov 2026), taken from the linked reporting; update them as the story moves.

@@ -73,6 +73,7 @@ export default {
 
 For $n = 3$ the conjecture says: covering a Kakeya set by balls of radius $\delta$ takes about $\delta^{-3}$ balls, up to factors $\delta^{-\varepsilon}$. So a set of volume zero must be as "thick" as a solid cube at every resolution.`,
       concepts: ['dimension'],
+      subpaths: ['besicovitch', 'cordoba'],
       check: {
         prompt: r`Kakeya sets in the plane can have area zero. Does that contradict dimension $2$?`,
         options: [
@@ -117,6 +118,7 @@ So Kakeya is the "geometric core" of these conjectures: necessary for each of th
 
 Wolff's $5/2$ resisted for two decades. Katz, Łaba and Tao pushed the Minkowski dimension past it by an explicit tiny amount, by showing that a set of dimension near $5/2$ would have to be very structured, and the structure is impossible.`,
       concepts: ['dimension'],
+      subpaths: ['hairbrush'],
       check: {
         prompt: r`What does each bristle of a hairbrush share with the stem?`,
         options: [

@@ -42,6 +42,7 @@ export default {
       why: r`The $n = 4$ proof reduced everything to odd primes, and $p = 3$ was settled by Euler (with a gap later filled). From now on $p \ge 5$ is prime and, for contradiction, $a^p + b^p = c^p$ with $a, b, c$ positive and pairwise coprime.`,
       detail: r`Dividing out common factors, a solution can be assumed **primitive**: $\gcd(a, b, c) = 1$, and then pairwise coprime (a prime dividing two of them divides the third $p$-th power, hence the third number). Exactly one of $a, b, c$ is even, as with Pythagorean triples. By rearranging (and replacing a term by its negative, allowed since $p$ is odd) one can arrange $b$ even and $a \equiv -1 \pmod 4$. That normalisation is what makes the next steps' curve as nice as possible.`,
       concepts: ['primes', 'parity'],
+      subpaths: ['flt3'],
     },
     {
       title: 'Why the obvious algebra fails',
@@ -54,6 +55,7 @@ Use the norm $N(a + b\sqrt{-5}) = a^2 + 5b^2$, which is multiplicative. $N(2) = 
 
 This is why the 20th-century proof takes a completely different route.`,
       concepts: ['primes'],
+      subpaths: ['gaussianprimes'],
       check: {
         prompt: r`Why can't $2$ factor in $\mathbb{Z}[\sqrt{-5}]$ (other than as a unit times $2$)?`,
         options: [

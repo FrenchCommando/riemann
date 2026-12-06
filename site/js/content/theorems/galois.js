@@ -119,6 +119,7 @@ The identity needs five different symbols: $a$ and $b$ together move all of $1, 
 
 A general formula, if one existed, would in particular solve this quintic, so none exists. Quintics with smaller groups, like $x^5 - 2$, can still be solved by radicals.`,
       concepts: ['permutations', 'complex'],
+      subpaths: ['eisenstein', 'cauchy'],
       check: {
         prompt: r`Why does complex conjugation act on the roots as a transposition?`,
         options: [

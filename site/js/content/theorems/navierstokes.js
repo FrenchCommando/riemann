@@ -48,6 +48,7 @@ export default {
 
 A related open question: are Leray's weak solutions unique? Buckmaster and Vicol (2019) showed that a still weaker notion of solution is badly non-unique, and Albritton, Brué and Colombo (2022) showed non-uniqueness of Leray solutions when a force is allowed.`,
       concepts: ['vectorcalc'],
+      subpaths: ['energy', 'vorticity2d'],
       check: {
         prompt: r`Why does the 2D problem not have the same difficulty?`,
         options: [
@@ -74,6 +75,7 @@ A related open question: are Leray's weak solutions unique? Buckmaster and Vicol
       why: r`Luo and Hou simulated an axisymmetric flow in a cylinder whose vorticity concentrates at a ring on the wall and appears to blow up. Elgindi proved blow-up for slightly non-smooth ($C^{1,\alpha}$) data. Chen and Hou proved blow-up near the Luo–Hou scenario for smooth data, using a computer-assisted stability analysis of an approximately self-similar profile.`,
       detail: r`Why Euler first: without viscosity there is no smoothing to fight. The strategy that emerged: find an (approximately) **self-similar** profile, a flow that reproduces itself at smaller scales and shorter times, and prove that nearby flows are attracted to it. Computer assistance enters through rigorous interval arithmetic bounds on the linearised stability problem. Moving from Euler to Navier–Stokes means showing viscosity can't stop the cascade. Scaling is what leaves room for that: under $u \mapsto \lambda u(\lambda x, \lambda^2 t)$ the viscous term scales exactly like the nonlinear one, so viscosity does not automatically win at small scales.`,
       concepts: ['calculus'],
+      subpaths: ['burgers', 'stretching3d'],
     },
     {
       title: 'Status, November 2026',

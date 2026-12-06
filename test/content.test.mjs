@@ -14,6 +14,13 @@ import { stepanovParams } from '../site/js/content/theorems/stepanov.js';
 import { splitSquare } from '../site/js/content/theorems/gaussianprimes.js';
 import { thetaVal } from '../site/js/content/theorems/theta.js';
 import { mertensPoly } from '../site/js/content/theorems/mertens.js';
+import { eisensteinCounts } from '../site/js/content/theorems/quadraticreciprocity.js';
+import { mckayOrbits } from '../site/js/content/theorems/cauchy.js';
+import { eisensteinPrime } from '../site/js/content/theorems/eisenstein.js';
+import { eNorm, eMul, eDivRem, cubeModLambda4 } from '../site/js/content/theorems/flt3.js';
+import { bushDim, hairbrushDim } from '../site/js/content/theorems/hairbrush.js';
+import { burgersBlowup, coleHopfResidual } from '../site/js/content/theorems/burgers.js';
+import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
 const checkQ = (q, where) => {
   assert.ok(q.prompt && q.explain, `${where}: prompt/explain`);
@@ -255,6 +262,92 @@ test('Mertens polynomial: 3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ≥ 0', () =>
     assert.ok(Math.abs(mertensPoly(th) - expected) < 1e-12);
     assert.ok(mertensPoly(th) >= -1e-12);
   }
+});
+
+test('Quadratic reciprocity: Eisenstein lattice split matches Legendre symbols', () => {
+  const oddPrimes = [3, 5, 7, 11, 13, 17, 19, 23, 29];
+  for (const p of oddPrimes) {
+    for (const q of oddPrimes) {
+      if (p === q) continue;
+      const r = eisensteinCounts(p, q);
+      assert.equal(r.below + r.above, r.total, `${p}, ${q} rectangle split`);
+      assert.equal(r.legendreQP, r.below % 2 === 0 ? 1 : -1, `(${q}/${p})`);
+      assert.equal(r.legendrePQ, r.above % 2 === 0 ? 1 : -1, `(${p}/${q})`);
+      assert.equal(r.legendrePQ * r.legendreQP, r.total % 2 === 0 ? 1 : -1, `reciprocity ${p}, ${q}`);
+    }
+  }
+});
+
+test('Cauchy theorem: McKay orbits on S_3 (p = 2, 3) and C_5 (p = 5)', () => {
+  // S_3 multiplication table: 0=e, 1=r, 2=r^2, 3=s, 4=sr, 5=sr^2 (sr = r^2 s).
+  const s3 = [
+    [0, 1, 2, 3, 4, 5],
+    [1, 2, 0, 5, 3, 4],
+    [2, 0, 1, 4, 5, 3],
+    [3, 4, 5, 0, 1, 2],
+    [4, 5, 3, 2, 0, 1],
+    [5, 3, 4, 1, 2, 0],
+  ];
+  const o3 = mckayOrbits(s3, 3);
+  assert.deepEqual(o3, { total: 36, fixed: 3, full: 11 });
+  const o2 = mckayOrbits(s3, 2);
+  assert.deepEqual(o2, { total: 6, fixed: 4, full: 1 });
+  const c5 = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => (i + j) % 5));
+  const o5 = mckayOrbits(c5, 5);
+  assert.equal(o5.fixed, 5);
+  assert.equal(o5.fixed + 5 * o5.full, o5.total);
+});
+
+test('Eisenstein criterion: identifies primes for quintic and shifted cyclotomics', () => {
+  assert.equal(eisensteinPrime([2, -4, 0, 0, 0, 1]), 2); // x^5 - 4x + 2
+  assert.equal(eisensteinPrime([5, 10, 10, 5, 1]), 5); // Phi_5(y + 1)
+  assert.equal(eisensteinPrime([4, 2, 1]), null); // p^2 | a_0 fails at p = 2
+});
+
+test('FLT n = 3: Eisenstein division shrinks norm and cubes satisfy α³ ≡ ±1 (mod λ⁴)', () => {
+  for (let a = -3; a <= 3; a++) {
+    for (let b = -3; b <= 3; b++) {
+      // Check multiplicativity with (2, -1)
+      const prod = eMul([a, b], [2, -1]);
+      assert.equal(eNorm(...prod), eNorm(a, b) * eNorm(2, -1));
+      // Check Euclidean division by (2, 1) (norm 3) and (3, 1) (norm 7)
+      for (const d of [[2, 1], [3, 1]]) {
+        const { q, r } = eDivRem([a, b], d);
+        const [p0, p1] = eMul(q, d);
+        assert.deepEqual([p0 + r[0], p1 + r[1]], [a, b]);
+        assert.ok(eNorm(...r) <= 0.75 * eNorm(...d) + 1e-9);
+      }
+      // lambda = 1 - omega divides a + b*omega iff 3 | (a + b)
+      if ((a + b) % 3 !== 0) {
+        const s = cubeModLambda4(a, b);
+        assert.ok(s === 1 || s === -1, `(${a}, ${b}) should cube to +-1 mod lambda^4`);
+      }
+    }
+  }
+});
+
+test('Wolff hairbrush: bush gives (n+1)/2 and hairbrush gives (n+2)/2', () => {
+  assert.equal(bushDim(3), 2);
+  assert.equal(hairbrushDim(3), 2.5);
+  assert.equal(hairbrushDim(4), 3);
+});
+
+test('Burgers equation: shock time and Cole-Hopf exact solution residual', () => {
+  assert.equal(burgersBlowup(-1), 1);
+  assert.equal(burgersBlowup(-2), 0.5);
+  for (const nu of [0.1, 0.5, 2]) {
+    for (const [x, t] of [[0.3, 0.2], [1.7, 1.1], [2.4, 0.8]]) {
+      assert.ok(Math.abs(coleHopfResidual(x, t, nu)) < 1e-12, `residual at x=${x}, t=${t}, nu=${nu}`);
+    }
+  }
+});
+
+test('Abel partial summation: discrete sum matches boundary minus integral', () => {
+  const a = [0, Math.log(2), Math.log(3), Math.log(2), Math.log(5), 0, Math.log(7), Math.log(2), Math.log(3), 0, Math.log(11)];
+  const r1 = abelCheck(a, (t) => t ** -2);
+  assert.ok(r1.diff < 1e-12);
+  const r2 = abelCheck(a, (t) => 1 / Math.log(t + 1));
+  assert.ok(r2.diff < 1e-12);
 });
 
 test('formatter: escapes HTML outside math, keeps lists', () => {

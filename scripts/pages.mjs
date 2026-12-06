@@ -22,7 +22,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 // TeX to plain Unicode text, for <title> and meta descriptions, which can't hold markup.
 const MACROS = {
   mathbb: null, sqrt: null, frac: null, text: null, mathrm: null, operatorname: null,
-  le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', equiv: '≡', approx: '≈', sim: '∼', gtrsim: '≳', lesssim: '≲',
+  le: '≤', leq: '≤', ge: '≥', geq: '≥', lt: '<', gt: '>', ne: '≠', neq: '≠', equiv: '≡', approx: '≈', sim: '∼', gtrsim: '≳', lesssim: '≲',
   cdot: '·', times: '×', infty: '∞', to: '→', mapsto: '↦', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
   sum: 'Σ', prod: 'Π', int: '∫', partial: '∂', nabla: '∇', mid: '|', nmid: '∤', ldots: '…', dots: '…', cdots: '⋯',
   log: 'log', ln: 'ln', exp: 'exp', gcd: 'gcd', lim: 'lim', sin: 'sin', cos: 'cos', max: 'max', min: 'min', dim: 'dim',

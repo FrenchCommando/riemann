@@ -53,7 +53,7 @@ export default {
   requiresTheorems: ['chebyshev', 'vonmangoldt'],
   tagline: r`How regular are the primes? From Euclid to the zeros of $\zeta$.`,
   status: 'Machine-checked proof, Nov 2026',
-  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds and von Mangoldt's formula. Heavy steps offer optional **subpaths** (Jacobi's theta function, Landau's theorem, Gaussian inert primes, Stepanov's method) so you can branch into full proofs on demand without cluttering the main route. The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
+  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds and von Mangoldt's formula. Heavy steps offer optional **subpaths** (Jacobi's theta function, Mertens' trick, partial summation, Landau's theorem, Gaussian inert primes, Stepanov's method) so you can branch into full proofs on demand without cluttering the main route. The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
   steps: [
     {
       title: 'ζ on the complex plane',
@@ -101,6 +101,7 @@ This settles Chebyshev's question. It says nothing yet about the **size of the e
 
 So RH is exactly the statement that primes are as regularly distributed as they could possibly be: the error can't be smaller than about $\sqrt x$, since the zeros on the line already produce waves of that size.`,
       concepts: ['complex'],
+      subpaths: ['vonkoch'],
       check: {
         prompt: r`Suppose a zero had real part $0.9$. What could you still say about $\psi(x) - x$?`,
         options: [
