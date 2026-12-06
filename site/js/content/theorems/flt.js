@@ -78,6 +78,7 @@ This is why the 20th-century proof takes a completely different route.`,
 
 Elliptic curves also carry a group law (two points determine a third via the line through them), which is how Wiles's proof gets hold of them algebraically.`,
       concepts: ['curves'],
+      subpaths: ['stepanov'],
       check: {
         prompt: r`For $y^2 = x^3 - x$ mod $3$ there are $4$ points (including infinity). What is $a_3$?`,
         options: [r`$0$`, r`$-1$`, r`$4$`],
@@ -137,6 +138,7 @@ The curve degenerates mod a prime $\ell$ exactly when $\ell \mid \Delta$, i.e. $
 
 **Afterwards:** Breuil, Conrad, Diamond and Taylor (2001) removed "semistable": every elliptic curve over $\mathbb{Q}$ is modular. The same circle of ideas, the Langlands program, is what reporting on the 2026 Riemann Hypothesis proof says it draws on.`,
       concepts: ['curves'],
+      subpaths: ['langlands'],
       check: {
         prompt: r`What does the contradiction actually use about the Frey curve?`,
         options: [

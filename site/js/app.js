@@ -19,6 +19,8 @@ function save() {
 
 // Transient UI state, reset on navigation.
 let ui = {};
+// Breadcrumb stack when branching from a step into a subpath theorem.
+let returnStack = [];
 const app = document.getElementById('app');
 
 // ---------- small view helpers ----------
@@ -204,6 +206,20 @@ function primerCard(id) {
   return `<aside class="primer"><div class="eyebrow">Refresher · <a href="#c-${id}">${c.name}</a></div>${fb(c.primer)}</aside>`;
 }
 
+function subpathsHtml(t, s) {
+  if (!s.subpaths?.length) return '';
+  const items = s.subpaths.map((sid) => {
+    const sub = theoremById[sid];
+    const pr = state.progress[sid];
+    const status = E.isDone(state, sid) ? '<span class="tag done">done</span>'
+      : pr?.step ? `<span class="tag">step ${pr.step + 1}/${sub.steps.length}</span>`
+      : `<span class="tag">${sub.steps.length} steps →</span>`;
+    return `<a class="subpath-link" href="#t-${sid}" data-act="subpath" data-from="${t.id}" data-to="${sid}">
+      <span class="subpath-title">${fi(sub.title)}</span>${status}</a>`;
+  }).join('');
+  return `<aside class="subpaths"><div class="eyebrow">${s.subpaths.length > 1 ? 'Subpaths — dig deeper' : 'Subpath — dig deeper'}</div>${items}</aside>`;
+}
+
 function stepHtml(t, s, i, cur, enter) {
   // Decide a step's mode and primers once per visit: answering its check moves
   // mastery, and re-deciding then would swap the page out from under the reader
@@ -235,6 +251,7 @@ function stepHtml(t, s, i, cur, enter) {
     body += `<div class="why">${fb(s.why)}</div>`;
     if (mode === 'guided') body += `<div class="detail">${fb(s.detail)}</div>${weak.map(primerCard).join('')}`;
     else body += details(`detail-${i}`, 'More detail', `<div class="detail">${fb(s.detail)}</div>`);
+    body += subpathsHtml(t, s);
   }
   if (s.check && (revealed || !isCur)) body += `<div class="check"><div class="eyebrow">Check</div>${question(s.check, key)}</div>`;
 
@@ -267,13 +284,15 @@ function viewTheorem(id) {
   ui.shown = cur;
   const steps = t.steps.slice(0, Math.min(cur + 1, t.steps.length)).map((s, i) => stepHtml(t, s, i, cur, enter)).join('');
   const where = onPath(t);
+  const parent = returnStack[returnStack.length - 1];
   const after = where && where.path.slice(where.i + 1).find((x) => !E.isDone(state, x.id));
   const end = cur >= t.steps.length ? `
     <section class="card done-card"><div class="eyebrow">∎ ${t === where?.goal ? 'Destination reached' : 'Proof complete'}</div>
       <p><strong>Takeaway.</strong> ${fi(t.takeaway)}</p>
-      ${after ? `<p class="small">Next on the way to ${fi(where.goal.title)}: <a href="#t-${after.id}">${fi(after.title)}</a></p>` : ''}
-      <div class="row">${pr.done ? (after ? `<a class="btn primary" href="#t-${after.id}">Next proof</a>` : '')
-        : `<button class="btn primary" data-act="complete">${after ? 'Mark complete, go to the next proof' : 'Mark complete'}</button>`}
+      ${parent ? `<p class="small">Subpath finished — return to <button class="link inline" data-act="back">${fi(theoremById[parent].title)}</button></p>`
+        : after ? `<p class="small">Next on the way to ${fi(where.goal.title)}: <a href="#t-${after.id}">${fi(after.title)}</a></p>` : ''}
+      <div class="row">${pr.done ? (parent ? `<button class="btn primary" data-act="back">Back to ${fi(theoremById[parent].title)}</button>` : after ? `<a class="btn primary" href="#t-${after.id}">Next proof</a>` : '')
+        : `<button class="btn primary" data-act="complete">${parent ? `Mark complete, back to ${fi(theoremById[parent].title)}` : after ? 'Mark complete, go to the next proof' : 'Mark complete'}</button>`}
       <button class="btn ghost" data-act="restart">Walk through again</button>
       <a class="btn ghost" href="#home">${where ? 'Back to the journey' : 'Home'}</a></div></section>` : '';
 
@@ -282,7 +301,7 @@ function viewTheorem(id) {
     : t.kind === 'roadmap' ? `<p class="small journey-banner"><button class="link inline" data-act="goal" data-id="${t.id}">Make this your destination</button> to be walked through the ${E.pathTo(theorems, t.id).length - 1} proofs it builds on.</p>` : '';
 
   return `<article class="theorem">
-    <a class="small" href="#home">← ${goalOf() ? 'Journey' : 'Home'}</a>
+    <div class="theorem-nav"><a class="small" href="#home">← ${goalOf() ? 'Journey' : 'Home'}</a>${parent ? ` · <button class="link inline small" data-act="back">← Back to ${fi(theoremById[parent].title)}</button>` : ''}</div>
     ${banner}
     <h1>${fi(t.title)}</h1>
     <div class="muted small">${t.attribution}</div>
@@ -351,6 +370,7 @@ function route() {
   const h = location.hash.slice(1) || 'home';
   const m = h.match(/^([tc])-(.+)$/);
   const view = m ? m[1] : h, id = m?.[2];
+  if (view !== 't') returnStack = [];
   if (view !== ui.view || id !== ui.id) ui = { view, id };
   let html;
   switch (view) {
@@ -428,12 +448,22 @@ app.addEventListener('click', (ev) => {
     }
     case 'complete': {
       E.completeTheorem(state, t); save();
+      if (returnStack.length) { location.hash = `#t-${returnStack.pop()}`; return; }
       const where = onPath(t);
       const after = where && where.path.slice(where.i + 1).find((x) => !E.isDone(state, x.id));
       location.hash = after ? `#t-${after.id}` : '#home';
       return;
     }
-    case 'goal': state.goal = el.dataset.id; save(); ui = {}; location.hash = '#home'; return rerender();
+    case 'subpath': {
+      if (el.dataset.from && returnStack[returnStack.length - 1] !== el.dataset.from) returnStack.push(el.dataset.from);
+      return;
+    }
+    case 'back': {
+      const prev = returnStack.pop();
+      location.hash = prev ? `#t-${prev}` : '#home';
+      return;
+    }
+    case 'goal': state.goal = el.dataset.id; returnStack = []; save(); ui = {}; location.hash = '#home'; return rerender();
     case 'restart': state.progress[t.id].step = 0; ui = { view: ui.view, id: ui.id, review: true }; save(); break;
     case 'retry': delete ui.answers.practice; break;
     case 'export': {

@@ -142,7 +142,8 @@ function theoremPage(t) {
       <div class="step-top"><span class="num">${i + 1}</span><span class="step-title">${esc(s.title)}</span>${s.cited ? '<span class="tag cited">cited</span>' : ''}</div>
       <p class="claim">${fi(s.claim)}</p>${s.cited ? `<p class="cite">${fi(s.cited)}</p>` : ''}${figure(s.figure)}
       <div class="why">${fb(s.why)}</div>
-      <details><summary>More detail</summary><div class="detail">${fb(s.detail)}</div></details>
+      <details><summary>More detail</summary><div class="detail">${fb(s.detail)}</div></details>${s.subpaths?.length ? `
+      <aside class="subpaths"><div class="eyebrow">${s.subpaths.length > 1 ? 'Subpaths — dig deeper' : 'Subpath — dig deeper'}</div>${s.subpaths.map((sid) => `<a class="subpath-link" href="/p/${sid}"><span class="subpath-title">${fi(theoremById[sid].title)}</span><span class="tag">${theoremById[sid].steps.length} steps →</span></a>`).join('')}</aside>` : ''}
     </li>`).join('');
 
   const body = `<article class="theorem">

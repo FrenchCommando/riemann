@@ -50,10 +50,10 @@ export default {
     caption: r`The complex $s$-plane. The non-trivial zeros lie in the shaded strip $0 \lt \operatorname{Re} s \lt 1$; the first ones, at heights $14.13, 21.02, 25.01, \dots$, sit on the line $\operatorname{Re} s = \frac12$. RH says they all do.`,
   },
   prereqs: ['complex', 'series', 'logarithm', 'primes'],
-  requiresTheorems: ['chebyshev', 'landau', 'stepanov', 'gaussianprimes', 'theta'],
+  requiresTheorems: ['chebyshev', 'vonmangoldt'],
   tagline: r`How regular are the primes? From Euclid to the zeros of $\zeta$.`,
   status: 'Machine-checked proof, Nov 2026',
-  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds, von Mangoldt's formula, Jacobi's theta function (which proves the functional equation below), Gaussian inert primes, Landau's one-sided theorem and Stepanov's method. The remaining analytic and automorphic steps are cited with sources. The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
+  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds and von Mangoldt's formula. Heavy steps offer optional **subpaths** (Jacobi's theta function, Landau's theorem, Gaussian inert primes, Stepanov's method) so you can branch into full proofs on demand without cluttering the main route. The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
   steps: [
     {
       title: 'ζ on the complex plane',
@@ -64,6 +64,7 @@ export default {
 
 How many zeros: the number with $0 \lt \operatorname{Im}\rho \le T$ is about $\frac{T}{2\pi}\log\frac{T}{2\pi e}$ (Riemann–von Mangoldt).`,
       concepts: ['complex'],
+      subpaths: ['theta'],
       check: {
         prompt: r`If $\rho = 0.7 + 50i$ were a zero, which of these would also have to be one?`,
         options: [r`$0.3 + 50i$`, r`$0.7 + 25i$`, r`$-0.7 + 50i$`],
@@ -78,6 +79,7 @@ How many zeros: the number with $0 \lt \operatorname{Im}\rho \le T$ is about $\f
       why: r`Apply Perron's formula to $-\zeta'/\zeta = \sum \Lambda(n) n^{-s}$ (the previous proof) and shift the contour left: each pole of $-\zeta'/\zeta$ leaves its residue. The pole of $\zeta$ at $1$ gives $x$; each zero $\rho$ gives $-x^\rho/\rho$.`,
       detail: r`Each zero $\rho = \beta + i\gamma$ contributes a wave $x^\rho/\rho = x^{\beta} e^{i\gamma\log x}/\rho$: amplitude $x^\beta/|\rho|$, oscillating in $\log x$ with frequency $\gamma$. Paired with its conjugate it becomes a real cosine wave. The primes are the sum of the smooth term $x$ and this "music of the zeros". With enough zeros, the formula reproduces the jumps of the staircase $\psi(x)$ at every prime power.`,
       concepts: ['complex'],
+      subpaths: ['vonmangoldt'],
     },
     {
       title: 'The Prime Number Theorem',
@@ -118,6 +120,7 @@ So RH is exactly the statement that primes are as regularly distributed as they 
 
 Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigenvalues *are* the zeros, and geometry to control them. Over $\mathbb{Z}$ no such structure was known.`,
       concepts: ['curves', 'complex'],
+      subpaths: ['stepanov'],
     },
     {
       title: 'Stage 1: one-sided bounds on inert primes',
@@ -128,6 +131,7 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
 - **Why one-sided is enough.** A Landau-type argument (for Dirichlet series with nonnegative coefficients) and Mellin transforms turn a one-sided bound on a smoothed prime-power sum into a zero-free region. You do not need to control both signs of the oscillation.
 - **Why inert primes.** In an imaginary quadratic field such as $\mathbb{Q}(i)$, odd primes split into two classes: those with $p \equiv 1 \pmod 4$ factor into two conjugate primes, while those with $p \equiv 3 \pmod 4$ stay prime (**inert**). Restricting to inert primes hands the algebraic half of the proof a set of primes where complex multiplication forces exact divisibility.`,
       concepts: ['complex', 'primes'],
+      subpaths: ['landau', 'gaussianprimes'],
       check: {
         prompt: r`Why can a **one-sided** upper bound on a smoothed prime-sum error rule out a zero $\rho = \beta + i\gamma$ with $\beta \gt \frac12$?`,
         options: [
@@ -155,6 +159,7 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
 
 Combining the upper and lower bounds cancels the enormous main term $h$ completely, leaving $m \cdot \text{rem}$ controlled by the accumulated error. Choosing $m$ to scale with the problem size and dividing by $m$ produces the square-root exponent $\frac12$ — the **Main Inequality (M)** that closes Stage 1.`,
       concepts: ['primes', 'curves'],
+      subpaths: ['theta', 'stepanov'],
       check: {
         prompt: r`What role does chaining $m$ theta lifts play in the proof?`,
         options: [

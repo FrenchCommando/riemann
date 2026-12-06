@@ -49,6 +49,10 @@ test('theorems reference valid concepts/theorems and are well formed', () => {
       const w = `${t.id}#${i + 1}`;
       for (const f of ['title', 'claim', 'why', 'detail']) assert.ok(s[f], `${w}.${f}`);
       s.concepts.forEach((c) => assert.ok(conceptById[c], `${w} concept ${c}`));
+      (s.subpaths ?? []).forEach((sid) => {
+        assert.ok(theoremById[sid], `${w} subpath ${sid}`);
+        assert.notEqual(sid, t.id, `${w} subpath points to itself`);
+      });
       if (s.check) checkQ(s.check, w);
     });
   }

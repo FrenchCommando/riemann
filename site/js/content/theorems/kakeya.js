@@ -155,6 +155,7 @@ A third property matters for the 2025 proof: a Kakeya set is **sticky** if tubes
 
 Tao called the paper a historic breakthrough, and Nets Katz called it a solution to the "holy grail" problem.`,
       concepts: ['dimension', 'cauchyschwarz'],
+      subpaths: ['cordoba', 'dvir'],
       check: {
         prompt: r`Which argument from this path reappears inside the Wang–Zahl proof?`,
         options: [

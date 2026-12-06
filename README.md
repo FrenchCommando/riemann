@@ -8,7 +8,7 @@ Build up to a great theorem, one complete proof at a time. You pick a destinatio
 |---|---|
 | Fermat's Last Theorem | Pythagoras → √2 → Fundamental Theorem of Arithmetic → all Pythagorean triples → Fermat for n = 4 → Wiles |
 | The Langlands program | the Fermat path, plus primes, Fermat's Little Theorem, Lagrange, primes ≡ 3 mod 4 |
-| The Riemann Hypothesis | Euclid → FTA → Fermat's Little Theorem → primes ≡ 3 mod 4 → Euler's product → Chebyshev → von Mangoldt → Theta & ξ → ℤ[i] primes → Landau → Stepanov → RH |
+| The Riemann Hypothesis | Euclid → FTA → Euler's product → Chebyshev → von Mangoldt → RH (with subpaths: Theta & ξ, Landau, ℤ[i] primes, Stepanov) |
 | Navier–Stokes | Pythagoras → heat equation (viscosity smooths) → energy identity and scaling → 2D vorticity bound → 3D vortex stretching → the blow-up question |
 | Galois theory | FTA → Fermat's Little Theorem → Lagrange → the field of bytes 𝔽₂₅₆ → primitive elements → Frobenius (QR format strip) → Reed–Solomon (QR codes) → no formula for the quintic |
 | The Kakeya conjecture | Pythagoras → Kakeya sets of tiny area (Perron trees) → Córdoba: planar Kakeya sets are 2-dimensional; FTA → 𝔽₂₅₆ → Dvir's finite-field Kakeya → Wang–Zahl in 3D |
@@ -23,7 +23,7 @@ A path is the destination plus everything it builds on (`requiresTheorems`, tran
 - *Algebra:* Lagrange's theorem (→ Euler's theorem, a second proof of Fermat) · a field with 256 elements · every finite field has a primitive element · Frobenius and the QR format strip · Reed–Solomon codes (with a real, scannable QR code drawn by `content/qrcode.js`) · Dvir's finite-field Kakeya bound (polynomial method) · Stepanov's method (√p bounds over 𝔽_p) · roadmap: Galois theory and the quintic
 - *Frontiers (roadmaps):* Fermat's Last Theorem · the Langlands program · the Riemann Hypothesis · Navier–Stokes existence and smoothness · the Kakeya conjecture
 
-A **roadmap** (`kind: 'roadmap'`, with a `tagline` and `status` for its destination card) maps a proof too long to walk through: it works out what fits and marks the rest `cited`, with a source line, and lists `sources` at the end. The RH, Navier–Stokes and Kakeya roadmaps end with the status of the 2026 claims (as of 24–25 Nov 2026), taken from the linked reporting; update them as the story moves.
+A **roadmap** (`kind: 'roadmap'`, with a `tagline` and `status` for its destination card) maps a proof too long to walk through: it works out what fits and marks the rest `cited`, with a source line, and lists `sources` at the end. Any step can also declare `subpaths: ['id', …]` to branch into deeper standalone proofs on demand (with a return breadcrumb back to the parent step). The RH, Navier–Stokes and Kakeya roadmaps end with the status of the 2026 claims (RH updated for late Nov 2026; Navier–Stokes and Kakeya as of 24–25 Nov 2026), taken from the linked reporting; update them as the story moves.
 
 ## How it adapts
 
