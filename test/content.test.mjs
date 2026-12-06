@@ -13,6 +13,7 @@ import { kakeyaSet } from '../site/js/content/theorems/dvir.js';
 import { stepanovParams } from '../site/js/content/theorems/stepanov.js';
 import { splitSquare } from '../site/js/content/theorems/gaussianprimes.js';
 import { thetaVal } from '../site/js/content/theorems/theta.js';
+import { mertensPoly } from '../site/js/content/theorems/mertens.js';
 
 const checkQ = (q, where) => {
   assert.ok(q.prompt && q.explain, `${where}: prompt/explain`);
@@ -244,6 +245,15 @@ test('Gaussian primes: p ≡ 1 (mod 4) splits into two squares and p ≡ 3 (mod 
 test('Jacobi theta symmetry: θ(1/t) = √t · θ(t)', () => {
   for (const t of [0.25, 0.5, 1, 2, 4]) {
     assert.ok(Math.abs(thetaVal(1 / t) - Math.sqrt(t) * thetaVal(t)) < 1e-12, `t = ${t}`);
+  }
+});
+
+test('Mertens polynomial: 3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ≥ 0', () => {
+  for (let i = 0; i <= 100; i++) {
+    const th = -Math.PI + (2 * Math.PI * i) / 100;
+    const expected = 2 * (1 + Math.cos(th)) ** 2;
+    assert.ok(Math.abs(mertensPoly(th) - expected) < 1e-12);
+    assert.ok(mertensPoly(th) >= -1e-12);
   }
 });
 

@@ -90,6 +90,7 @@ How many zeros: the number with $0 \lt \operatorname{Im}\rho \le T$ is about $\f
 
 This settles Chebyshev's question. It says nothing yet about the **size of the error**: that depends on how far right the zeros reach inside the strip.`,
       concepts: ['complex', 'logarithm'],
+      subpaths: ['mertens'],
     },
     {
       title: 'The hypothesis, and what it means',

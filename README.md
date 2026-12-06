@@ -8,16 +8,16 @@ Build up to a great theorem, one complete proof at a time. You pick a destinatio
 |---|---|
 | Fermat's Last Theorem | Pythagoras → √2 → Fundamental Theorem of Arithmetic → all Pythagorean triples → Fermat for n = 4 → Wiles |
 | The Langlands program | the Fermat path, plus primes, Fermat's Little Theorem, Lagrange, primes ≡ 3 mod 4 |
-| The Riemann Hypothesis | Euclid → FTA → Euler's product → Chebyshev → von Mangoldt → RH (with subpaths: Theta & ξ, Landau, ℤ[i] primes, Stepanov) |
+| The Riemann Hypothesis | Euclid → FTA → Euler's product → Chebyshev → von Mangoldt → RH (with subpaths: Theta & ξ, ζ(1+it) ≠ 0, Landau, ℤ[i] primes, Stepanov) |
 | Navier–Stokes | Pythagoras → heat equation (viscosity smooths) → energy identity and scaling → 2D vorticity bound → 3D vortex stretching → the blow-up question |
 | Galois theory | FTA → Fermat's Little Theorem → Lagrange → the field of bytes 𝔽₂₅₆ → primitive elements → Frobenius (QR format strip) → Reed–Solomon (QR codes) → no formula for the quintic |
 | The Kakeya conjecture | Pythagoras → Kakeya sets of tiny area (Perron trees) → Córdoba: planar Kakeya sets are 2-dimensional; FTA → 𝔽₂₅₆ → Dvir's finite-field Kakeya → Wang–Zahl in 3D |
 
 A path is the destination plus everything it builds on (`requiresTheorems`, transitively), in catalogue order. Proofs on no path (Cantor, halting, e) stay available under "All proofs".
 
-**31 proofs and 6 destination roadmaps**
+**32 proofs and 6 destination roadmaps**
 - *Geometry:* Pythagorean theorem (rearrangement, similar triangles, vectors) · Kakeya sets of tiny area (Perron trees, computed by `perronTree` in `besicovitch.js`)
-- *Number theory:* √2 irrational · infinitely many primes · Fundamental Theorem of Arithmetic · Fermat's Little Theorem · infinitely many primes ≡ 3 (mod 4) · Euler's ∑1/p diverges · Chebyshev's bound π(x) ≳ x/log x · all Pythagorean triples · Fermat for n = 4 (infinite descent) · −ζ′/ζ = ∑Λ(n)n⁻ˢ · Landau's theorem (one-sided bounds exclude zeros) · inert and split primes in ℤ[i]
+- *Number theory:* √2 irrational · infinitely many primes · Fundamental Theorem of Arithmetic · Fermat's Little Theorem · infinitely many primes ≡ 3 (mod 4) · Euler's ∑1/p diverges · Chebyshev's bound π(x) ≳ x/log x · all Pythagorean triples · Fermat for n = 4 (infinite descent) · −ζ′/ζ = ∑Λ(n)n⁻ˢ · Landau's theorem (one-sided bounds exclude zeros) · inert and split primes in ℤ[i] · Mertens' trick (ζ(1 + it) ≠ 0)
 - *Sets & logic:* Cantor's diagonal (ℝ uncountable) · Cantor's theorem (|P(S)| > |S|) · halting problem
 - *Analysis:* e is irrational · Jacobi's theta function and Riemann's functional equation · the heat equation smooths · Navier–Stokes energy identity and scaling · 2D flows stay smooth (vorticity) · 3D vortex stretching and the Beale–Kato–Majda criterion · Kakeya sets in the plane are 2-dimensional (Córdoba's L² argument)
 - *Algebra:* Lagrange's theorem (→ Euler's theorem, a second proof of Fermat) · a field with 256 elements · every finite field has a primitive element · Frobenius and the QR format strip · Reed–Solomon codes (with a real, scannable QR code drawn by `content/qrcode.js`) · Dvir's finite-field Kakeya bound (polynomial method) · Stepanov's method (√p bounds over 𝔽_p) · roadmap: Galois theory and the quintic
