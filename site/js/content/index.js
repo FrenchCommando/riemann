@@ -29,6 +29,7 @@ import theta from './theorems/theta.js';
 import mertens from './theorems/mertens.js';
 import heat from './theorems/heat.js';
 import burgers from './theorems/burgers.js';
+import cashdividends from './theorems/cashdividends.js';
 import energy from './theorems/energy.js';
 import vorticity2d from './theorems/vorticity2d.js';
 import stretching3d from './theorems/stretching3d.js';
@@ -54,7 +55,7 @@ export const theorems = [
   pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting,
   eirrational, fermat, lagrange, cauchy, eisenstein, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
   primes3mod4, quadraticreciprocity, euler, chebyshev,
-  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, heat, burgers, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
+  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, heat, burgers, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
   flt, langlands, rh, navierstokes, galois, kakeya,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
@@ -66,7 +67,7 @@ export const labels = {
   primes3mod4: '3 mod 4', quadraticreciprocity: 'Reciprocity', euler: 'Σ 1/p',
   chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', flt3: 'n = 3',
   vonmangoldt: 'ζ′/ζ', vonkoch: 'ψ → π', landau: 'Landau', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
-  heat: 'Heat', burgers: 'Burgers', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
+  heat: 'Heat', burgers: 'Burgers', cashdividends: 'Dividends BCH', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
   flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes',
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',
   galois: 'Galois', besicovitch: 'Needle', cordoba: 'Plane Kakeya', hairbrush: 'Hairbrush', dvir: 'Dvir', kakeya: 'Kakeya',

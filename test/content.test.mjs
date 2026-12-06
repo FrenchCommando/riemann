@@ -20,6 +20,7 @@ import { eisensteinPrime } from '../site/js/content/theorems/eisenstein.js';
 import { eNorm, eMul, eDivRem, cubeModLambda4 } from '../site/js/content/theorems/flt3.js';
 import { bushDim, hairbrushDim } from '../site/js/content/theorems/hairbrush.js';
 import { burgersBlowup, coleHopfResidual } from '../site/js/content/theorems/burgers.js';
+import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
 const checkQ = (q, where) => {
@@ -348,6 +349,34 @@ test('Abel partial summation: discrete sum matches boundary minus integral', () 
   assert.ok(r1.diff < 1e-12);
   const r2 = abelCheck(a, (t) => 1 / Math.log(t + 1));
   assert.ok(r2.diff < 1e-12);
+});
+
+test('Cash dividends BCH: 3-dividend reduction preserves m0..m3 with 0 < tau < 1 and nonnegative weights', () => {
+  // Single dividend recovers itself identically
+  const one = reduceDividends3([{ u: 0.37, d: 2.5 }]);
+  assert.ok(Math.abs(one.tau - 0.37) < 1e-12);
+  assert.ok(Math.abs(one.dm - 2.5) < 1e-12);
+  assert.ok(Math.abs(one.d0) < 1e-12 && Math.abs(one.d1) < 1e-12);
+
+  // Symmetric, asymmetric, and multi-dividend schedules
+  const schedules = [
+    [{ u: 0.15, d: 3 }, { u: 0.4, d: 3 }, { u: 0.65, d: 3 }, { u: 0.9, d: 3 }],
+    [{ u: 0.08, d: 3 }, { u: 0.22, d: 5 }, { u: 0.35, d: 4 }],
+    [{ u: 0.05, d: 1 }, { u: 0.2, d: 2 }, { u: 0.55, d: 0.5 }, { u: 0.78, d: 4 }, { u: 0.95, d: 1.5 }],
+  ];
+  for (const divs of schedules) {
+    const r = reduceDividends3(divs);
+    assert.ok(r.tau > 0 && r.tau < 1, `tau=${r.tau}`);
+    assert.ok(r.d0 >= -1e-12 && r.dm >= -1e-12 && r.d1 >= -1e-12, `nonnegative dividends`);
+    assert.ok(Math.abs(r.d0 + r.dm + r.d1 - r.m0) < 1e-12);
+    assert.ok(Math.abs(r.dm * r.tau + r.d1 - r.m1) < 1e-12);
+    assert.ok(Math.abs(r.dm * r.tau ** 2 + r.d1 - r.m2) < 1e-12);
+    assert.ok(Math.abs(r.dm * r.tau ** 3 + r.d1 - r.m3) < 1e-12);
+    // Check 3-dividend Q identity: d0*dm*tau + d0*d1 + dm*d1*(1-tau) = m1*(m0-m1) - tau*(1-tau)*dm^2
+    const q3 = r.d0 * r.dm * r.tau + r.d0 * r.d1 + r.dm * r.d1 * (1 - r.tau);
+    const q3Formula = r.m1 * (r.m0 - r.m1) - r.tau * (1 - r.tau) * r.dm ** 2;
+    assert.ok(Math.abs(q3 - q3Formula) < 1e-12);
+  }
 });
 
 test('formatter: escapes HTML outside math, keeps lists', () => {
