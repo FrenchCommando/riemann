@@ -65,7 +65,7 @@ collapses via Baker–Campbell–Hausdorff and Lie brackets into **three** nonne
     caption: r`Replacing an arbitrary schedule of $n$ cash dividends by three dividends at start ($0$), an interior point ($\tau V$), and end ($V$). Matching the nested Lie brackets $\operatorname{ad}_A^k(B)$ pins down all four parameters $(d_0, d_m, d_1, \tau)$ in closed form.`,
   },
   prereqs: ['calculus', 'cauchyschwarz', 'series'],
-  requiresTheorems: ['heat'],
+  requiresTheorems: ['bvdm'],
   intro: r`Under Black–Scholes, proportional dividends just scale the spot, but **fixed cash** dividends $S \mapsto S - D_i$ do not commute with geometric Brownian diffusion — pricing across $n$ ex-dates normally requires an $n$-dimensional integral or PDE grid. Writing diffusion and dividend drops as exponentials of two differential operators lets Baker–Campbell–Hausdorff compress all $n$ dividends into **three** (start, somewhere in between, end), which prices in one 1D integral.`,
   steps: [
     {

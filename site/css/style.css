@@ -23,6 +23,7 @@
   --g-navierstokes: #0f8f84;
   --g-galois: #2f6fb3;
   --g-kakeya: #b8407a;
+  --g-dividends: #2d8a4e;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
@@ -32,7 +33,7 @@
     --bg: #1b2320; --grid: rgba(255, 255, 255, .045); --paper: #222c28; --ink: #ece8dc; --muted: #a3a99d; --rule: #34413b;
     --accent: #ff8a65; --accent-ink: #1b1410;
     --ok: #8fd6a3; --ok-bg: #243a2c; --warn: #f0c36d; --warn-bg: #3a3220; --no: #f4a29a; --no-bg: #3d2522;
-    --g-flt: #f6c453; --g-langlands: #b794f4; --g-rh: #ff8a65; --g-navierstokes: #4fd1c5; --g-galois: #7fb3f0; --g-kakeya: #f48fbf;
+    --g-flt: #f6c453; --g-langlands: #b794f4; --g-rh: #ff8a65; --g-navierstokes: #4fd1c5; --g-galois: #7fb3f0; --g-kakeya: #f48fbf; --g-dividends: #5cd68d;
   }
 }
 [data-goal="flt"] { --accent: var(--g-flt); }
@@ -41,6 +42,7 @@
 [data-goal="navierstokes"] { --accent: var(--g-navierstokes); }
 [data-goal="galois"] { --accent: var(--g-galois); }
 [data-goal="kakeya"] { --accent: var(--g-kakeya); }
+[data-goal="dividends"] { --accent: var(--g-dividends); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

@@ -29,6 +29,8 @@ import theta from './theorems/theta.js';
 import mertens from './theorems/mertens.js';
 import heat from './theorems/heat.js';
 import burgers from './theorems/burgers.js';
+import blackscholes from './theorems/blackscholes.js';
+import bvdm from './theorems/bvdm.js';
 import cashdividends from './theorems/cashdividends.js';
 import energy from './theorems/energy.js';
 import vorticity2d from './theorems/vorticity2d.js';
@@ -37,6 +39,7 @@ import flt from './theorems/flt.js';
 import langlands from './theorems/langlands.js';
 import rh from './theorems/rh.js';
 import navierstokes from './theorems/navierstokes.js';
+import dividends from './theorems/dividends.js';
 import finitefields from './theorems/finitefields.js';
 import cyclicunits from './theorems/cyclicunits.js';
 import frobenius from './theorems/frobenius.js';
@@ -55,8 +58,8 @@ export const theorems = [
   pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting,
   eirrational, fermat, lagrange, cauchy, eisenstein, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
   primes3mod4, quadraticreciprocity, euler, chebyshev,
-  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, heat, burgers, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
-  flt, langlands, rh, navierstokes, galois, kakeya,
+  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, heat, burgers, blackscholes, bvdm, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
+  flt, langlands, rh, navierstokes, galois, kakeya, dividends,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
 // Short names for the map on the home page (plain text, no math).
@@ -67,8 +70,8 @@ export const labels = {
   primes3mod4: '3 mod 4', quadraticreciprocity: 'Reciprocity', euler: 'Σ 1/p',
   chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', flt3: 'n = 3',
   vonmangoldt: 'ζ′/ζ', vonkoch: 'ψ → π', landau: 'Landau', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
-  heat: 'Heat', burgers: 'Burgers', cashdividends: 'Dividends BCH', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
-  flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes',
+  heat: 'Heat', burgers: 'Burgers', blackscholes: 'Black–Scholes', bvdm: 'BVDM', cashdividends: 'Dividends BCH', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
+  flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes', dividends: 'Dividends',
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',
   galois: 'Galois', besicovitch: 'Needle', cordoba: 'Plane Kakeya', hairbrush: 'Hairbrush', dvir: 'Dvir', kakeya: 'Kakeya',
 };

@@ -20,6 +20,8 @@ import { eisensteinPrime } from '../site/js/content/theorems/eisenstein.js';
 import { eNorm, eMul, eDivRem, cubeModLambda4 } from '../site/js/content/theorems/flt3.js';
 import { bushDim, hairbrushDim } from '../site/js/content/theorems/hairbrush.js';
 import { burgersBlowup, coleHopfResidual } from '../site/js/content/theorems/burgers.js';
+import { bsCall, normCdf } from '../site/js/content/theorems/blackscholes.js';
+import { bvdmSplit, exactSecondMoment } from '../site/js/content/theorems/bvdm.js';
 import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
@@ -349,6 +351,37 @@ test('Abel partial summation: discrete sum matches boundary minus integral', () 
   assert.ok(r1.diff < 1e-12);
   const r2 = abelCheck(a, (t) => 1 / Math.log(t + 1));
   assert.ok(r2.diff < 1e-12);
+});
+
+test('Black-Scholes: put-call parity, ATM identity, and heat-PDE residual', () => {
+  const F = 100, K = 105, v = 0.16;
+  const call = bsCall(F, K, v);
+  const d1 = (Math.log(F / K) + 0.5 * v) / Math.sqrt(v);
+  const put = K * normCdf(-(d1 - Math.sqrt(v))) - F * normCdf(-d1);
+  assert.ok(Math.abs((call - put) - (F - K)) < 1e-9, 'put-call parity');
+  // ATM exact formula: C(K, K, v) = K * (2*N(sqrt(v)/2) - 1)
+  const atm = bsCall(100, 100, v);
+  assert.ok(Math.abs(atm - 100 * (2 * normCdf(Math.sqrt(v) / 2) - 1)) < 1e-10);
+  // Check PDE dC/dv = 0.5 * F^2 * d2C/dF2 via central finite differences (relative error)
+  const dv = 1e-4, dF = 0.2;
+  const dCdv = (bsCall(F, K, v + dv) - bsCall(F, K, v - dv)) / (2 * dv);
+  const d2CdF2 = (bsCall(F + dF, K, v) - 2 * call + bsCall(F - dF, K, v)) / (dF * dF);
+  assert.ok(Math.abs(dCdv - 0.5 * F * F * d2CdF2) / dCdv < 1e-4, `rel PDE residual`);
+});
+
+test('Bos-Vandermark: linear split matches exact forward and O(D*V) variance', () => {
+  const S0 = 100, divs = [{ u: 0.2, d: 2 }, { u: 0.7, d: 3 }];
+  const { d0, d1 } = bvdmSplit(divs);
+  assert.ok(Math.abs(d0 - (2 * 0.8 + 3 * 0.3)) < 1e-12);
+  assert.ok(Math.abs(d1 - (2 * 0.2 + 3 * 0.7)) < 1e-12);
+  assert.ok(Math.abs(d0 + d1 - 5) < 1e-12);
+  // Exact vs BVDM second moment agree to O(V^2) for small V (first derivative in V at V = 0 matches!)
+  const V = 1e-4;
+  const exactVar = exactSecondMoment(S0, V, divs) - (S0 - 5) ** 2;
+  const bvdmVar = (Math.exp(V) - 1) * (S0 - d0) ** 2;
+  // Difference is O(D^2 * V) = (d0*d1 - q)*V, while linear-in-S0 O(S0*D*V) cancels!
+  const rel = Math.abs(exactVar - bvdmVar) / (V * S0 * S0);
+  assert.ok(rel < 1e-3, `variance mismatch ${rel}`);
 });
 
 test('Cash dividends BCH: 3-dividend reduction preserves m0..m3 with 0 < tau < 1 and nonnegative weights', () => {
