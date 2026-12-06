@@ -56,10 +56,10 @@ export default {
   id: 'cashdividends',
   field: 'Analysis',
   title: 'Cash dividends by Baker–Campbell–Hausdorff',
-  attribution: 'Bos & Vandermark, 2002 (2 dividends); Henry-Labordère & Louzir, 2022 (3-dividend BCH reduction)',
+  attribution: 'Bos & Vandermark, 2002 (2 dividends); Baker–Campbell–Hausdorff formula (3-dividend moment matching)',
   statement: r`In Black–Scholes with $n$ discrete cash dividends $D_1, \dots, D_n$ at variance times $0 \le v_1 \le \dots \le v_n \le V$, the pricing operator
 $$\mathcal{P} = e^{v_1 A} e^{D_1 B} e^{(v_2 - v_1) A} e^{D_2 B} \cdots e^{D_n B} e^{(V - v_n) A} \qquad \big(A = \tfrac12 S^2 \partial_S^2,\; B = -\partial_S\big)$$
-collapses via Baker–Campbell–Hausdorff and Lie brackets into **three** nonnegative dividends $(d_0, d_m, d_1)$ at $(0, \tau V, V)$ — reducing any $n$-dividend option price to a single 1D Gaussian integral of Black–Scholes.`,
+can be approximated, by matching its Baker–Campbell–Hausdorff expansion through $\operatorname{ad}_A^3(B)$, by **three** nonnegative dividends $(d_0, d_m, d_1)$ at $(0, \tau V, V)$, whose price is a single 1D Gaussian integral of Black–Scholes.`,
   figure: {
     svgs: [divFig],
     caption: r`Replacing an arbitrary schedule of $n$ cash dividends by three dividends at start ($0$), an interior point ($\tau V$), and end ($V$). Matching the nested Lie brackets $\operatorname{ad}_A^k(B)$ pins down all four parameters $(d_0, d_m, d_1, \tau)$ in closed form.`,
@@ -175,7 +175,7 @@ $$\tilde{C}(S_0, K) = \mathbb{E}\!\left[\operatorname{BS}\!\left((S_0 - d_0)\,e^
 4. $e^{\tau V A}$ takes the expectation under one lognormal step $S_{\tau V} = S\,e^{-\frac12\tau V + \sqrt{\tau V}\,Z}$ ($Z \sim \mathcal{N}(0, 1)$).
 5. $e^{d_0 B}$ replaces $S$ by $S_0 - d_0$.
 
-That single 1D Gauss–Hermite integral evaluates in microseconds for **any** number $n$ of cash dividends — whether $n = 4$ quarterly dividends or $n = 40$ on a 10-year option — while typically cutting Bos–Vandermark's error by more than an order of magnitude.`,
+That single 1D Gauss–Hermite integral evaluates in microseconds for **any** number $n$ of cash dividends — whether $n = 4$ quarterly dividends or $n = 40$ on a 10-year option. It is still an approximation of the true $n$-dividend price: it matches every linear-in-$D$ bracket through $\operatorname{ad}_A^3(B)$, two more than Bos–Vandermark, but not the higher-order ones.`,
       concepts: ['calculus', 'series'],
       check: {
         prompt: r`Why do three dividends $(0, \tau V, V)$ need only a **1D** integral, whereas $n$ interior dividends need an **$n$-D** integral?`,

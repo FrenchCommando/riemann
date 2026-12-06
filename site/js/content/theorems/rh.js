@@ -147,19 +147,19 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
     },
     {
       title: 'Stage 2: chaining theta lifts to mimic multiplicity',
-      claim: r`Over $\mathbb{Z}$ there is no derivative-based multiplicity like Stepanov's method over $\mathbb{F}_q$. The proof replaces it with a **chain of $m$ iterated theta lifts** of modular forms with complex multiplication, yielding a Main Inequality (M) that divides out $m$ to hit the exponent $\frac12$.`,
+      claim: r`Over $\mathbb{Z}$ there is no derivative-based multiplicity like Stepanov's method over $\mathbb{F}_q$. The proof replaces it with a **chain of $m$ iterated theta lifts** of modular forms with complex multiplication, yielding an inequality that divides out $m$ to hit the exponent $\frac12$.`,
       cited: r`Alpöge, Remarks (20 Nov 2026); Sernau et al., grh-lean (25 Nov 2026); Rubinstein, Outline of the shortened proof`,
       figure: {
         svgs: [chainFig],
-        caption: r`The engine of the shortened proof (following Rubinstein's outline): upper bounds from $m$-step theta lifts and lower bounds from covolumes share a huge main term $h$. Subtracting cancels $h$, and dividing by $m$ yields the $\sqrt x$ exponent.`,
+        caption: r`The engine of the shortened proof, as secondary summaries of Rubinstein's outline describe it: upper bounds from $m$-step theta lifts and lower bounds from covolumes share a huge main term $h$. Subtracting cancels $h$, and dividing by $m$ yields the $\sqrt x$ exponent.`,
       },
       why: r`In Stepanov's proof for curves over $\mathbb{F}_q$, an auxiliary polynomial vanishes to high order $m$ at every point being counted, so dividing by $m$ beats the trivial bound and lands on $\sqrt q$. Over $\mathbb{Z}$, chaining $m$ theta lifts multiplies the arithmetic divisibility at inert primes linearly in $m$ (gaining $-m \cdot \text{rem}$ in the log-norm upper bound), while a shared main term $h$ cancels between upper and lower bounds.`,
-      detail: r`In Michael Rubinstein's outline of the shortened Lean proof (*lsernau/grh-lean*), the engine funnels down to three structural theorems:
+      detail: r`Michael Rubinstein's outline of the shortened Lean proof (*lsernau/grh-lean*) organises the engine around three theorems, A, B and C, of the Lean development. The roles below follow secondary summaries of that outline and may be simplified:
 - **Theorem A (upper bound):** supplies a spanning family of integral source forms whose $m$-step theta lifts (and translates by a finite group) have log squared-lengths bounded above by $h - m \cdot \text{rem} + \text{error}$, where $\text{rem}$ measures the surplus of the inert-prime sum over its average.
 - **Theorem B (spanning):** a controlled number of translates of the target images span almost all of the target space of dimension $D$.
 - **Theorem C (lower bound):** covolumes, indices, the product formula, twists, Hecke $L$-values and Euler systems force a matching lower bound $D(h - \text{error})$ on any independent family nearly filling the space.
 
-Combining the upper and lower bounds cancels the enormous main term $h$ completely, leaving $m \cdot \text{rem}$ controlled by the accumulated error. Choosing $m$ to scale with the problem size and dividing by $m$ produces the square-root exponent $\frac12$ — the **Main Inequality (M)** that closes Stage 1.`,
+Combining the upper and lower bounds cancels the enormous main term $h$ completely, leaving $m \cdot \text{rem}$ controlled by the accumulated error. Choosing $m$ to scale with the problem size and dividing by $m$ produces the square-root exponent $\frac12$, the one-sided bound that Stage 1 needs. (Rubinstein's separate, longer zeta-paper draft deduces RH from a "main inequality (M)" and reduces (M) to numbered hypotheses that rest on the formal proof.)`,
       concepts: ['primes', 'curves'],
       subpaths: ['theta', 'stepanov'],
       check: {
@@ -181,7 +181,9 @@ Combining the upper and lower bounds cancels the enormous main term $h$ complete
       detail: r`What is settled, and what is still underway, from the sources below:
 - **What Lean verification establishes.** If the Lean kernel and independent checkers are sound, the standard statement of RH (and GRH for Dirichlet $L$-functions) follows from standard foundational axioms.
 - **From 17M lines to human-readable guides.** Sernau's 25 November refactoring (*lsernau/grh-lean*) cut the codebase by ~99.5% and removed auxiliary detours (including a dependency on the weak form of Vandiver's conjecture). Working from the shortened proof, Michael Rubinstein at the University of Waterloo and community projects have published expository outlines translating the Lean modules into classical analytic number theory.
-- **What is still pending.** A conventional, refereed journal paper presenting the full argument in human-readable prose, and the **Clay Mathematics Institute** prize process (currently "solution claimed": Clay's rules require publication in a refereed venue, a two-year wait and general acceptance).`,
+- **What is still pending.** A conventional, refereed journal paper presenting the full argument in human-readable prose, and the **Clay Mathematics Institute** prize process (Clay's rules require publication in a refereed venue, a two-year wait and general acceptance).
+
+A note on sources: this site's walkthroughs were written with the help of AI models, including Claude, the model involved in the proof. Everything in the last three steps is taken from the sources listed below, not from any model's own knowledge, and the situation is changing day by day.`,
       concepts: [],
       check: {
         prompt: r`What does the Lean certification of grh-lean establish?`,

@@ -112,13 +112,13 @@ By Euclid's lemma (step 2), $p$ is **not** prime in $\mathbb{Z}[i]$! So $p = \al
     },
     {
       title: 'Why inert primes matter for the 2026 RH proof',
-      claim: r`In any imaginary quadratic field $K = \mathbb{Q}(\sqrt{-D})$, roughly half the primes split and half stay **inert**; on the inert primes, complex multiplication forces exact divisibility in modular forms and theta lifts.`,
+      claim: r`In any imaginary quadratic field $K = \mathbb{Q}(\sqrt{-D})$, roughly half the primes split and half stay **inert**. The 2026 RH proof reduces RH to a one-sided bound on a sum over these inert primes.`,
       why: r`In $\mathbb{Z}[i]$ ($D = 1$), the inert primes are $p \equiv 3 \pmod 4$. For an elliptic curve with complex multiplication by $\mathbb{Z}[i]$ (such as $y^2 = x^3 - x$ from the Fermat roadmap), $a_p = 0$ at every inert prime $p \equiv 3 \pmod 4$.`,
       detail: r`Look back at the Fermat roadmap: for $E: y^2 = x^3 - x$, we noted in passing that $a_p = 0$ for every prime $p \equiv 3 \pmod 4$. That is no coincidence — $E$ has **complex multiplication (CM)** by $\mathbb{Z}[i]$ (the map $(x, y) \mapsto (-x, iy)$ acts as multiplication by $i$), and at every inert prime $p$, the Frobenius trace vanishes.
 
 In the 2026 Alpöge–Claude proof of RH:
-- **Stage 1** reduces RH to a one-sided bound on a smoothed sum over primes inert in an imaginary quadratic field.
-- **Stage 2** uses iterated theta lifts of CM modular forms, where complex multiplication forces prescribed divisibility by powers of those inert primes — the arithmetic leverage behind the Main Inequality (M).`,
+- **Stage 1** reduces RH to a one-sided bound for a sum over the primes inert in an imaginary quadratic field (Rubinstein's outline).
+- **Stage 2** proves that bound with theta lifts of modular forms; see the RH roadmap for what has and has not been checked about how it works.`,
       concepts: ['primes', 'curves'],
     },
   ],

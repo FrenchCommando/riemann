@@ -23,7 +23,7 @@ export default {
   kind: 'roadmap',
   field: 'Frontiers',
   title: 'Option pricing with discrete dividends',
-  attribution: 'Black & Scholes 1973; Bos & Vandermark 2002; Buehler 2010; Henry-Labordère & Louzir 2022',
+  attribution: 'Black & Scholes 1973; Bos & Vandermark 2002; Buehler 2010; Fang & Oosterlee 2008',
   statement: r`Fixed cash dividends $S \mapsto S - D_i$ do not commute with Black–Scholes diffusion. Tracing the lineage from Black–Scholes to Bos–Vandermark (2 dividends), Baker–Campbell–Hausdorff (3 dividends), and beyond (affine policies, spectral COS recursion, and local/stochastic volatility) shows how quant finance tames non-commuting cash flows.`,
   figure: {
     svgs: [ladderFig],
@@ -59,10 +59,10 @@ export default {
       subpaths: ['bvdm'],
     },
     {
-      title: 'Three dividends via Baker–Campbell–Hausdorff (2022)',
-      claim: r`Adding one interior dividend at $\tau V$ ($\tau = \frac{m_2 - m_3}{m_1 - m_2}$) matches all linear-in-$D$ BCH brackets through $\operatorname{ad}_A^3(B)$ with guaranteed nonnegative weights $(d_0, d_m, d_1)$ — collapsing $n$ dividends into one 1D Gaussian integral of Black–Scholes.`,
-      cited: r`Henry-Labordère & Louzir, "Black–Scholes Formula with Affine Dividends", SSRN (2022)`,
-      why: r`With start ($0$), middle ($\tau$), and end ($1$) dividends, the post-$\tau$ diffusion leg is still closed-form Black–Scholes, so you pay only a single 1D Gauss–Hermite quadrature regardless of whether $n = 4$ or $n = 40$, while cutting Bos–Vandermark's error by roughly an order of magnitude.`,
+      title: 'Three dividends via Baker–Campbell–Hausdorff',
+      claim: r`Adding one interior dividend at $\tau V$ ($\tau = \frac{m_2 - m_3}{m_1 - m_2}$) matches all linear-in-$D$ BCH brackets through $\operatorname{ad}_A^3(B)$ with guaranteed nonnegative weights $(d_0, d_m, d_1)$ — approximating the $n$-dividend price by one 1D Gaussian integral of Black–Scholes.`,
+      cited: r`Moment matching derived on this site (see the subpath); for an operator approach to dividends see Henry-Labordère & Louzir, "Black–Scholes Formula with Affine Dividends", SSRN (2022)`,
+      why: r`With start ($0$), middle ($\tau$), and end ($1$) dividends, the post-$\tau$ diffusion leg is still closed-form Black–Scholes, so you pay only a single 1D Gauss–Hermite quadrature regardless of whether $n = 4$ or $n = 40$, and you match two more brackets than Bos–Vandermark.`,
       detail: r`Notice why the 3-dividend BCH reduction is a sweet spot:
 - Going from 2 dividends (BVDM) to 3 dividends (BCH) jumps from 0D to a 1D integral (typically 20–40 Gauss–Hermite nodes: microseconds) and eliminates the dominant $O(DV^2)$ and $O(DV^3)$ errors while slashing the $O(D^2 V)$ error.
 - Going to **4** dividends would require a 2D integral — at which point exact backward recursion across every ex-date (Step 5) already becomes competitive or better!`,
@@ -83,9 +83,9 @@ export default {
       title: 'What comes after BCH: affine dividends and higher-order moment matching',
       claim: r`Two refinements push analytic approximations further: replacing fixed cash with **affine or capped dividends** ($S^+ = c_i S^- - d_i$ or $D(S) = \min(D, \alpha S)$) to prevent negative spot, and matching **shifted-lognormal** or **piecewise-lognormal** cumulants directly.`,
       cited: r`Buehler, "Volatility and Dividends" (2007/2010); Le Floc'h, "Exact and approximate pricing of European options with discrete dividends" (2019–2023); Henry-Labordère & Louzir (2022)`,
-      why: r`In Henry-Labordère & Louzir (2022), the BCH operator framework itself applies to **affine** dividends $S^+ = c_i S^- - d_i$ (interpolating smoothly between cash and proportional), keeping the same 3-dividend 1D integral. Alternatively, shifted-lognormal and piecewise-lognormal approximations (Etore–Gobet, Gocsei–Seibel, Le Floc'h) match exact higher moments of $S_T$ — including the exact $O(D^2 V)$ term — directly in closed form or 1D quadrature.`,
+      why: r`**Affine** dividends $S^+ = c_i S^- - d_i$ interpolate smoothly between cash and proportional, and the same operator picture applies: a proportional factor $c_i$ commutes with $A$, so only the cash part $d_i$ creates brackets. Alternatively, shifted-lognormal and piecewise-lognormal approximations (Etore–Gobet, Gocsei–Seibel, Le Floc'h) match exact higher moments of $S_T$ — including the exact $O(D^2 V)$ term — directly in closed form or 1D quadrature.`,
       detail: r`How the analytic contenders compare after Bos–Vandermark:
-- **Affine BCH (Henry-Labordère & Louzir, 2022):** generalizes $(d_0, d_m, d_1)$ to affine jumps $S \mapsto c S - d$, matching BCH brackets to second order in variance and dividends in one 1D integral.
+- **Affine dividends (Henry-Labordère & Louzir, 2022):** a Black–Scholes-type formula for affine jumps $S \mapsto c S - d$.
 - **Shifted / piecewise lognormal & higher moments (Le Floc'h, 2019–2023):** matches the exact second and third moments of $S_T$ (like the exact $\mathbb{E}[S_T^2]$ from the BVDM proof!) using a shifted lognormal or volatility adjustment — competitive with BCH on European vanillas, and still 0D (closed form!).
 - **Buehler's dividend policy (2007/2010):** models dividends as $D_i(S) = \min(D_i, \alpha_i S)$ (pure cash above a floor, proportional below), eliminating negative stock prices and ensuring arbitrage-free implied vol surfaces across ex-dates.`,
       concepts: ['series', 'calculus'],
@@ -93,7 +93,7 @@ export default {
     {
       title: 'When approximations stop being enough: exact COS recursion and American exercise',
       claim: r`For **machine-precision** multi-dividend pricing or **American** options (where early exercise clusters right before each ex-dividend date), backward recursion — via **Fourier-cosine (COS)** expansion or **interpolated PDE/lattice** grids — beats any few-dividend reduction.`,
-      cited: r`Vellekoop & Nieuwenhuis, Int. J. Theor. Appl. Fin. (2006); Fang & Oosterlee, SIAM J. Sci. Comput. (2008); Ruijter & Oosterlee (2012)`,
+      cited: r`Vellekoop & Nieuwenhuis, Applied Mathematical Finance (2006); Fang & Oosterlee, SIAM J. Sci. Comput. (2008); Ruijter & Oosterlee (2012)`,
       why: r`Collapsing $n$ ex-dates into 3 destroys the intermediate ex-dividend dates where an American call holder must decide whether to exercise early to capture $D_i$. Backward recursion steps from $t_{i+1}$ back to $t_i^+$ via the analytical transition kernel (or COS Fourier coefficients), applies the exact cash jump $S \mapsto S - D_i$, and takes $\max(\text{hold}, S - K)$ right at $t_i^-$!`,
       detail: r`Why **COS (Fourier-cosine)** is often the gold standard after BCH:
 - Between two ex-dates $t_i$ and $t_{i+1}$, the transition density in log-price is smooth (Gaussian in Black–Scholes, or known via characteristic function in Heston/Lévy models!), so its cosine expansion converges **exponentially** in the number of terms $N$ ($N \approx 64\text{–}128$ hits $10^{-10}$ accuracy).
@@ -120,7 +120,7 @@ export default {
       detail: r`So the full hierarchy in practice is:
 1. **Black–Scholes (1973):** exact baseline for zero or proportional dividends.
 2. **Bos–Vandermark (2002):** instant 0D closed-form workhorse (exact to $O(DV)$).
-3. **BCH 3-dividend reduction (2022) & moment-matching (Le Floc'h):** fast 1D European pricing (exact to high order in $V$ and affine dividends).
+3. **BCH 3-dividend reduction & moment-matching (Le Floc'h):** fast 1D European approximations (matching more brackets or moments).
 4. **COS / PDE backward recursion (Vellekoop–Nieuwenhuis, Fang–Oosterlee):** exact multi-dividend and American pricing.
 5. **Local / stochastic vol with dividend policies (Buehler, Bergomi):** production smile-consistent pricing across ex-dates.`,
       concepts: ['calculus'],
@@ -131,8 +131,8 @@ export default {
     { label: 'F. Black & M. Scholes, The Pricing of Options and Corporate Liabilities, J. Political Economy (1973)', url: 'https://www.jstor.org/stable/1831029' },
     { label: 'M. Bos & S. Vandermark, Finessing fixed dividends, Risk Magazine (2002)', url: 'https://www.risk.net/derivatives/equity-derivatives/1530392/finessing-fixed-dividends' },
     { label: 'H. Buehler, Volatility and Dividends: Volatility Modelling with Cash Dividends and Simple Credit Risk (SSRN)', url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1141877' },
-    { label: 'P. Henry-Labordère & R. Louzir, Black–Scholes Formula with Affine Dividends (SSRN, 2022)', url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4139137' },
+    { label: 'P. Henry-Labordère & R. Louzir, Black–Scholes Formula with Affine Dividends (SSRN, 2022)', url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4227931' },
     { label: 'F. Fang & C. W. Oosterlee, A Novel Pricing Method for European Options Based on Fourier-Cosine Series Expansions, SIAM J. Sci. Comput. (2008)', url: 'https://epubs.siam.org/doi/10.1137/080718061' },
-    { label: 'M. Vellekoop & H. Nieuwenhuis, Efficient Pricing of Derivatives on Assets with Discrete Dividends, Applied Math. Finance (2006)', url: 'https://doi.org/10.1080/13504860500396045' },
+    { label: 'M. Vellekoop & H. Nieuwenhuis, Efficient Pricing of Derivatives on Assets with Discrete Dividends, Applied Math. Finance (2006)', url: 'https://doi.org/10.1080/13504860600563077' },
   ],
 };

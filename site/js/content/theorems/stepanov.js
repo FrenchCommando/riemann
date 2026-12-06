@@ -40,7 +40,7 @@ export default {
   field: 'Algebra',
   title: r`Stepanov's method: $\sqrt{p}$ bounds from vanishing multiplicity`,
   attribution: 'Sergei Stepanov, 1969; simplified by Enrico Bombieri, 1973',
-  statement: r`For an elliptic curve $y^2 = f(x)$ ($\deg f = 3$, square-free) over $\mathbb{F}_p$ ($p \ge 25$ prime), the number of $x \in \mathbb{F}_p$ for which $f(x)$ is a nonzero square satisfies $|S| \lt \frac{p}{2} + 5\sqrt{p}$, and hence $|\#E(\mathbb{F}_p) - (p + 1)| \lt 10\sqrt{p} + 4$.`,
+  statement: r`For an elliptic curve $y^2 = f(x)$ ($\deg f = 3$, square-free) over $\mathbb{F}_p$ ($p \ge 25$ prime), the number of $x \in \mathbb{F}_p$ for which $f(x)$ is a nonzero square satisfies $|S| \lt \frac{p}{2} + 5\sqrt{p}$, and hence $|\#E(\mathbb{F}_p) - (p + 1)| \lt 10\sqrt{p} + 6$.`,
   figure: {
     svgs: [stepanovFig],
     caption: r`Why the $\sqrt p$ exponent appears: forcing an auxiliary polynomial to vanish to order $m$ at every point of $S$ gives an error of size $p/m + m$, minimised at $m \approx \sqrt p$.`,
@@ -121,7 +121,7 @@ Thus a nonzero solution — and hence a nonzero polynomial $P(x)$ vanishing to o
     },
     {
       title: 'Divide by m to land on √p',
-      claim: r`Counting roots with multiplicity gives $m\,|S| \le \deg P \lt \frac{m}{2}p + 4p$, so $|S| \lt \frac{p}{2} + 5\sqrt p$ for all $p \ge 25$, and hence $|\#E(\mathbb{F}_p) - (p + 1)| \lt 10\sqrt p + 4$. $\qquad\blacksquare$`,
+      claim: r`Counting roots with multiplicity gives $m\,|S| \le \deg P \lt \frac{m}{2}p + 4p$, so $|S| \lt \frac{p}{2} + 5\sqrt p$ for all $p \ge 25$, and hence $|\#E(\mathbb{F}_p) - (p + 1)| \lt 10\sqrt p + 6$. $\qquad\blacksquare$`,
       why: r`A nonzero polynomial has at most $\deg P$ roots counted with multiplicity, and every $x \in S$ is a root of order at least $m$. Dividing $\deg P \le (J - 1)p + (A - 1) + \frac{3(p-1)}{2}$ by $m = \lfloor\sqrt p\rfloor$ turns $\frac{m}{2}p$ into $\frac{p}{2}$ and $4p$ into $O(\sqrt p)$.`,
       detail: r`Plug in $J \le \frac{m}{2} + 3$ and $A = \frac{p - 5}{2}$:
 $$\deg P \le (J - 1)p + (A - 1) + \tfrac32(p - 1) \le \left(\tfrac{m}{2} + 2\right)p + \tfrac{p - 7}{2} + \tfrac{3p - 3}{2} = \tfrac{m}{2}p + 4p - 5 \lt \tfrac{m}{2}p + 4p.$$
@@ -129,7 +129,7 @@ Since $P \not\equiv 0$ vanishes to order $\ge m$ at every $x \in S$,
 $$|S| \le \frac{\deg P}{m} \lt \frac{p}{2} + \frac{4p}{m}.$$
 For $p \ge 25$, $m = \lfloor\sqrt p\rfloor \ge \frac45\sqrt p$, so $\frac{4p}{m} \le 5\sqrt p$, giving $|S| \lt \frac{p}{2} + 5\sqrt p$ and $\#E(\mathbb{F}_p) \le 2|S| + 4 \lt p + 4 + 10\sqrt p$.
 
-**The lower bound is free:** pick any non-square $c \in \mathbb{F}_p^\times$ and apply the exact same proof to $y^2 = c f(x)$! Its square set $S'$ is the non-square set of $f$, so $|S'| \lt \frac{p}{2} + 5\sqrt p$, and since $|S| + |S'| \ge p - 3$, we get $|S| \gt \frac{p}{2} - 5\sqrt p - 3$ as well.
+**The lower bound is free:** pick any non-square $c \in \mathbb{F}_p^\times$ and apply the exact same proof to $y^2 = c f(x)$! Its square set $S'$ is the non-square set of $f$, so $|S'| \lt \frac{p}{2} + 5\sqrt p$, and since $|S| + |S'| \ge p - 3$, we get $|S| \gt \frac{p}{2} - 5\sqrt p - 3$ as well, so $\#E(\mathbb{F}_p) \ge 2|S| + 1 \gt p - 10\sqrt p - 5$. Together: $|\#E(\mathbb{F}_p) - (p + 1)| \lt 10\sqrt p + 6$.
 
 **The bridge to the 2026 RH proof:** notice the two ingredients that made this work over $\mathbb{F}_p$: Frobenius ($x^p = x$, with $(x^p)' = 0$) and derivative vanishing order $m$. Over $\mathbb{Z}$ neither exists — which is why Stage 2 of the 2026 proof replaces $m$-fold vanishing with a chain of $m$ iterated theta lifts.`,
       concepts: ['polynomials'],
