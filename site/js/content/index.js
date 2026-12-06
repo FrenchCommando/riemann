@@ -17,6 +17,8 @@ import chebyshev from './theorems/chebyshev.js';
 import triples from './theorems/triples.js';
 import flt4 from './theorems/flt4.js';
 import vonmangoldt from './theorems/vonmangoldt.js';
+import landau from './theorems/landau.js';
+import stepanov from './theorems/stepanov.js';
 import heat from './theorems/heat.js';
 import energy from './theorems/energy.js';
 import vorticity2d from './theorems/vorticity2d.js';
@@ -42,7 +44,7 @@ export const theorems = [
   pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting,
   eirrational, fermat, lagrange, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
   primes3mod4, euler, chebyshev,
-  triples, flt4, vonmangoldt, heat, energy, vorticity2d, stretching3d, besicovitch, cordoba,
+  triples, flt4, vonmangoldt, landau, stepanov, heat, energy, vorticity2d, stretching3d, besicovitch, cordoba,
   flt, langlands, rh, navierstokes, galois, kakeya,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
@@ -51,7 +53,7 @@ export const labels = {
   pythagoras: 'Pythagoras', sqrt2: '√2', euclid: 'Primes never end', fta: 'Factoring',
   cantor: 'Diagonal', cantorpower: 'Power set', halting: 'Halting', eirrational: 'e',
   fermat: "Fermat's little", lagrange: 'Lagrange', primes3mod4: '3 mod 4', euler: 'Σ 1/p',
-  chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', vonmangoldt: 'ζ′/ζ',
+  chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', vonmangoldt: 'ζ′/ζ', landau: 'Landau', stepanov: 'Stepanov',
   heat: 'Heat', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
   flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes',
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',

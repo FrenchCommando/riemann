@@ -1,4 +1,4 @@
-import { svg, path, text, dot } from '../figures.js';
+import { svg, rect, path, text, dot } from '../figures.js';
 
 const r = String.raw;
 
@@ -20,6 +20,24 @@ const strip = svg('-215 -195 335 390', 'The complex plane with the critical stri
   text(X + 6, -180, 'Re s = ½', 'f-sm f-acc f-start'),
   text(-120, 40, 'trivial zeros', 'f-pt'), text(75, 30, 'pole', 'f-pt'));
 
+// Architecture of the 2026 proof: m-step theta lifts give an upper bound h - m*rem,
+// covolumes and L-values give a matching lower bound h - err; h cancels and dividing by m hits 1/2.
+const chainFig = svg('0 0 400 205', 'Two-box diagram of the 2026 proof engine. Upper box: m iterated theta lifts give an upper bound of h minus m times the prime-sum surplus plus error. Lower box: covolumes and L-values give a lower bound of h minus error. Both feed into a cancellation box where h cancels, dividing by m gives the square-root bound on inert primes, and Stage 1 turns that into the Riemann Hypothesis',
+  rect(10, 12, 168, 76, 'f-tri'),
+  text(94, 34, 'Theorem A (upper)', 'f-sm f-v'),
+  text(94, 54, 'm-step theta lifts', 'f-pt'),
+  text(94, 72, '≤ h − m·rem + err', 'f-sm'),
+  rect(10, 114, 168, 76, 'f-sq'),
+  text(94, 136, 'Theorems B & C (lower)', 'f-sm f-v'),
+  text(94, 156, 'spanning + covolume', 'f-pt'),
+  text(94, 174, '≥ h − err', 'f-sm'),
+  path('M178 50L224 88M178 152L224 114', 'f-axis'),
+  rect(224, 52, 166, 98, 'f-tri'),
+  text(307, 74, 'h cancels', 'f-sm f-acc'),
+  text(307, 94, 'm·rem ≤ error', 'f-sm'),
+  text(307, 114, 'divide by m → √x', 'f-pt'),
+  text(307, 134, 'Stage 1 → RH', 'f-sm f-v'));
+
 export default {
   id: 'rh',
   kind: 'roadmap',
@@ -32,10 +50,10 @@ export default {
     caption: r`The complex $s$-plane. The non-trivial zeros lie in the shaded strip $0 \lt \operatorname{Re} s \lt 1$; the first ones, at heights $14.13, 21.02, 25.01, \dots$, sit on the line $\operatorname{Re} s = \frac12$. RH says they all do.`,
   },
   prereqs: ['complex', 'series', 'logarithm', 'primes'],
-  requiresTheorems: ['chebyshev', 'vonmangoldt'],
+  requiresTheorems: ['chebyshev', 'landau', 'stepanov'],
   tagline: r`How regular are the primes? From Euclid to the zeros of $\zeta$.`,
-  status: 'Machine-checked proof announced Nov 2026',
-  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds and von Mangoldt's formula. The analytic steps below are cited rather than proved here (they need complex analysis). The last step reports the proof announced in November 2026, what has been checked and what has not.`,
+  status: 'Machine-checked proof, Nov 2026',
+  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds, von Mangoldt's formula, Landau's one-sided theorem and Stepanov's method. The analytic steps below are cited rather than proved here (they need complex analysis). The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
   steps: [
     {
       title: 'ζ on the complex plane',
@@ -102,27 +120,71 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
       concepts: ['curves', 'complex'],
     },
     {
-      title: 'Status, November 2026',
-      claim: r`On 20 November 2026 Levent Alpöge announced a computer-checked proof of RH, and of GRH for Dirichlet $L$-functions, written in Lean together with Claude. As of 24 November it has been machine-verified, but no human-readable proof has been published.`,
-      cited: r`Alpöge, announcement of 20 Nov 2026; Lean FRO and Mathlib Initiative, joint statement of 21 Nov 2026`,
-      why: r`The Lean FRO and the Mathlib Initiative certified on 21 November that the code compiles, passes independent proof checkers, and proves Mathlib's own pre-existing statement of RH (so the statement was not quietly redefined). What is missing is understanding: the formal proof is reported at about 17 million lines, and mathematicians have said they don't yet know why it works.`,
-      detail: r`What is reported, from the sources listed below:
-- **What a Lean check establishes.** If the kernel and the checkers are sound, the conclusion follows from Mathlib's axioms, and the conclusion is the standard statement of RH. It does not tell anyone what the key ideas are, and it is not journal peer review.
-- **The reported strategy.** Two stages: a weaker, intermittent estimate for a smoothed prime-counting error is shown to imply RH by classical methods (Landau, Turán, de la Vallée Poussin), and that estimate is proved by an argument described as a descendant of Stepanov's method for curves over finite fields, transported to the integers using the theta correspondence and Arakelov theory. Terence Tao's preliminary reading was that it appears to draw on the full power of the Langlands program and arithmetic geometry.
-- **Not yet available.** A natural-language proof. A short sketch has been posted and criticised for its clarity.
-- **The Clay Institute** lists the problem as "solution claimed". Its rules require publication, a two-year wait and general acceptance before any prize.
+      title: 'Stage 1: one-sided bounds on inert primes',
+      claim: r`To prove RH, it suffices to prove a **one-sided**, intermittent upper bound on a smoothed sum over prime powers — in particular, over primes that stay **inert** in an imaginary quadratic field.`,
+      cited: r`Classical analytic reduction (Landau, Turán, de la Vallée Poussin); Alpöge–Claude, Nov 2026; Rubinstein's outline`,
+      why: r`Each conjugate pair of off-line zeros $\rho = \beta \pm i\gamma$ ($\beta \gt \frac12$) adds a cosine wave of amplitude $x^\beta$ to the prime-counting error, which swings arbitrarily large in **both** the positive and negative directions. Capping even one side of a suitably smoothed prime sum therefore rules out every zero with $\operatorname{Re}\rho \gt \frac12$.`,
+      detail: r`This is the analytic half of the 2026 proof, translating a global statement about zeros of $\zeta(s)$ (and Dirichlet $L$-functions) into a local arithmetic bound:
+- **Why one-sided is enough.** A Landau-type argument (for Dirichlet series with nonnegative coefficients) and Mellin transforms turn a one-sided bound on a smoothed prime-power sum into a zero-free region. You do not need to control both signs of the oscillation.
+- **Why inert primes.** In an imaginary quadratic field such as $\mathbb{Q}(i)$, odd primes split into two classes: those with $p \equiv 1 \pmod 4$ factor into two conjugate primes, while those with $p \equiv 3 \pmod 4$ stay prime (**inert**). Restricting to inert primes hands the algebraic half of the proof a set of primes where complex multiplication forces exact divisibility.`,
+      concepts: ['complex', 'primes'],
+      check: {
+        prompt: r`Why can a **one-sided** upper bound on a smoothed prime-sum error rule out a zero $\rho = \beta + i\gamma$ with $\beta \gt \frac12$?`,
+        options: [
+          r`An off-line zero adds an oscillating wave of amplitude $x^\beta$, which swings large in both the positive and negative directions`,
+          r`Because $\psi(x)$ is always greater than $x$`,
+          r`Because every non-trivial zero is real`,
+        ],
+        answer: 0,
+        explain: r`A conjugate pair $\rho, \bar\rho$ contributes a real cosine wave of size $x^\beta$, which cannot stay bounded on either side by $o(x^\beta)$. (In fact $\psi(x) - x$ changes sign infinitely often.)`,
+      },
+    },
+    {
+      title: 'Stage 2: chaining theta lifts to mimic multiplicity',
+      claim: r`Over $\mathbb{Z}$ there is no derivative-based multiplicity like Stepanov's method over $\mathbb{F}_q$. The proof replaces it with a **chain of $m$ iterated theta lifts** of modular forms with complex multiplication, yielding a Main Inequality (M) that divides out $m$ to hit the exponent $\frac12$.`,
+      cited: r`Alpöge, Remarks (20 Nov 2026); Sernau et al., grh-lean (25 Nov 2026); Rubinstein, Outline of the shortened proof`,
+      figure: {
+        svgs: [chainFig],
+        caption: r`The engine of the shortened proof (following Rubinstein's outline): upper bounds from $m$-step theta lifts and lower bounds from covolumes share a huge main term $h$. Subtracting cancels $h$, and dividing by $m$ yields the $\sqrt x$ exponent.`,
+      },
+      why: r`In Stepanov's proof for curves over $\mathbb{F}_q$, an auxiliary polynomial vanishes to high order $m$ at every point being counted, so dividing by $m$ beats the trivial bound and lands on $\sqrt q$. Over $\mathbb{Z}$, chaining $m$ theta lifts multiplies the arithmetic divisibility at inert primes linearly in $m$ (gaining $-m \cdot \text{rem}$ in the log-norm upper bound), while a shared main term $h$ cancels between upper and lower bounds.`,
+      detail: r`In Michael Rubinstein's outline of the shortened Lean proof (*lsernau/grh-lean*), the engine funnels down to three structural theorems:
+- **Theorem A (upper bound):** supplies a spanning family of integral source forms whose $m$-step theta lifts (and translates by a finite group) have log squared-lengths bounded above by $h - m \cdot \text{rem} + \text{error}$, where $\text{rem}$ measures the surplus of the inert-prime sum over its average.
+- **Theorem B (spanning):** a controlled number of translates of the target images span almost all of the target space of dimension $D$.
+- **Theorem C (lower bound):** covolumes, indices, the product formula, twists, Hecke $L$-values and Euler systems force a matching lower bound $D(h - \text{error})$ on any independent family nearly filling the space.
 
-A note on sources: this site's walkthroughs were also written with Claude, the model involved in the proof. Everything in this step is taken from the reporting listed below, not from Claude's own knowledge, and the situation is changing day by day.`,
+Combining the upper and lower bounds cancels the enormous main term $h$ completely, leaving $m \cdot \text{rem}$ controlled by the accumulated error. Choosing $m$ to scale with the problem size and dividing by $m$ produces the square-root exponent $\frac12$ — the **Main Inequality (M)** that closes Stage 1.`,
+      concepts: ['primes', 'curves'],
+      check: {
+        prompt: r`What role does chaining $m$ theta lifts play in the proof?`,
+        options: [
+          r`It substitutes for vanishing multiplicity over $\mathbb{Z}$, multiplying the prime-sum surplus by $m$ so that dividing by $m$ yields the $\frac12$ exponent`,
+          r`It computes the first $10^{13}$ zeros of $\zeta(s)$ numerically`,
+          r`It removes the need for complex analysis`,
+        ],
+        answer: 0,
+        explain: r`Over $\mathbb{F}_q$, Stepanov's method uses derivatives to force vanishing to order $m$. Over $\mathbb{Z}$, chaining $m$ theta lifts gives a linear factor of $m$ in the inert-prime divisibility gain; after the main term $h$ cancels, dividing by $m$ gives $\frac12$.`,
+      },
+    },
+    {
+      title: 'Verification and status, late 2026',
+      claim: r`On 20 November 2026 Levent Alpöge and Claude released a 17-million-line Lean 4 proof of RH and GRH for Dirichlet $L$-functions; on 25 November Luke Sernau and colleagues compressed it to ~76,000 lines of code (compact) and ~300,000 lines (readable). Both are machine-checked against Mathlib's standard statement.`,
+      cited: r`Alpöge (20 Nov 2026); Lean FRO and Mathlib Initiative (21 Nov 2026); Sernau et al., grh-lean (25 Nov 2026); Sutherland and Rubinstein verifications`,
+      why: r`Independent proof checkers (the Lean kernel, nanoda, lean4lean, con-leche, con-ron) verified that both the original library and grh-lean compile cleanly, depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound), and prove Mathlib's pre-existing RiemannHypothesis statement without redefining it.`,
+      detail: r`What is settled, and what is still underway, from the sources below:
+- **What Lean verification establishes.** If the Lean kernel and independent checkers are sound, the standard statement of RH (and GRH for Dirichlet $L$-functions) follows from standard foundational axioms.
+- **From 17M lines to human-readable guides.** Sernau's 25 November refactoring (*lsernau/grh-lean*) cut the codebase by ~99.5% and removed auxiliary detours (including a dependency on the weak form of Vandiver's conjecture). Working from the shortened proof, Michael Rubinstein at the University of Waterloo and community projects have published expository outlines translating the Lean modules into classical analytic number theory.
+- **What is still pending.** A conventional, refereed journal paper presenting the full argument in human-readable prose, and the **Clay Mathematics Institute** prize process (currently "solution claimed": Clay's rules require publication in a refereed venue, a two-year wait and general acceptance).`,
       concepts: [],
       check: {
-        prompt: r`What does the Lean certification establish?`,
+        prompt: r`What does the Lean certification of grh-lean establish?`,
         options: [
-          r`That the formal proof checks, and that its conclusion is Mathlib's standard statement of RH`,
-          r`That mathematicians have read and understood the argument`,
+          r`That the formal proof checks under standard axioms and proves Mathlib's pre-existing statement of RH`,
+          r`That a refereed journal paper has already been published`,
           r`That the Clay Millennium Prize has been awarded`,
         ],
         answer: 0,
-        explain: r`Machine verification is about correctness relative to the formal statement and axioms. Understanding, peer review and the prize are separate, and none of them had happened as of late November 2026.`,
+        explain: r`Machine verification confirms logical soundness against Mathlib's exact statement and standard axioms. Journal peer review and Clay's two-year waiting period are separate steps still underway.`,
       },
     },
     {
@@ -139,10 +201,13 @@ None of this depends on how RH is proved, only on its truth, which is why a mach
       concepts: ['primes'],
     },
   ],
-  takeaway: r`The primes are the sum of a smooth trend and waves, one per zero of $\zeta$; RH says no wave grows faster than $\sqrt x$. In November 2026 a machine-checked proof appeared, and the work of understanding it began.`,
+  takeaway: r`The primes are the sum of a smooth trend and waves, one per zero of $\zeta$; RH says no wave grows faster than $\sqrt x$. The November 2026 Lean-verified proof reduces RH to a one-sided inert-prime bound and achieves the $\frac12$ exponent by chaining $m$ theta lifts to mimic multiplicity.`,
   sources: [
+    { label: 'Levent Alpöge, Remarks accompanying the formal development (20 Nov 2026, PDF)', url: 'https://alpo.ge/remark.pdf' },
+    { label: 'Lean FRO and Mathlib Initiative, joint verification statement (21 Nov 2026)', url: 'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/' },
+    { label: 'Luke Sernau et al., grh-lean: shortened Lean 4 proof of RH and GRH (GitHub)', url: 'https://github.com/lsernau/grh-lean' },
+    { label: 'Michael Rubinstein (Waterloo), expository guides to the Alpöge–Claude proof', url: 'https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/' },
     { label: "Alpöge's proof of the Riemann hypothesis (Wikipedia)", url: 'https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis' },
-    { label: "Al Jazeera, 21 Nov 2026: Has the world's most famous maths problem been cracked?", url: 'https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked' },
     { label: 'Riemann hypothesis (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Riemann_hypothesis' },
     { label: 'Millennium Prize Problems (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Millennium_Prize_Problems' },
   ],

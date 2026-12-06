@@ -10,6 +10,7 @@ import { siteFiles, render, currentBlock } from '../scripts/precache.mjs';
 import { pages, plain, description } from '../scripts/pages.mjs';
 import { perronTree, treeArea } from '../site/js/content/theorems/besicovitch.js';
 import { kakeyaSet } from '../site/js/content/theorems/dvir.js';
+import { stepanovParams } from '../site/js/content/theorems/stepanov.js';
 
 const checkQ = (q, where) => {
   assert.ok(q.prompt && q.explain, `${where}: prompt/explain`);
@@ -212,6 +213,16 @@ test('the F_5 Kakeya set in the Dvir figure has a line in every direction and 17
     }
   }
   assert.equal(kakeyaSet(5).length, 17);
+});
+
+test('Stepanov parameters: unknowns beat equations and bound stays under p/2 + 5√p', () => {
+  for (const p of [29, 37, 101, 257, 1009, 10007]) {
+    const r = stepanovParams(p);
+    assert.ok(r.m < p, `p = ${p}: m < p`);
+    assert.ok(2 * r.A + 3 < p, `p = ${p}: 2A + 3 < p`);
+    assert.ok(r.unknowns > r.equations, `p = ${p}: unknowns ${r.unknowns} > equations ${r.equations}`);
+    assert.ok(r.sBound < p / 2 + 5 * Math.sqrt(p), `p = ${p}: bound ${r.sBound}`);
+  }
 });
 
 test('formatter: escapes HTML outside math, keeps lists', () => {

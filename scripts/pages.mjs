@@ -44,6 +44,7 @@ export function texToText(tex) {
     .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)').replace(/\\sqrt\s*(\w)/g, '√$1')
     .replace(/\\(text|mathrm|operatorname)\s*\{([^{}]*)\}/g, '$2')
     .replace(/\\[,;:! ]/g, ' ')
+    .replace(/\\([#%&])/g, '$1')
     .replace(/\\([a-zA-Z]+)/g, (m, name) => (MACROS[name] ?? m))
     .replace(/\^\{([^{}]*)\}|\^(.)/g, (m, b, c) => {
       const x = b ?? c;
