@@ -11,6 +11,8 @@ import { pages, plain, description } from '../scripts/pages.mjs';
 import { perronTree, treeArea } from '../site/js/content/theorems/besicovitch.js';
 import { kakeyaSet } from '../site/js/content/theorems/dvir.js';
 import { stepanovParams } from '../site/js/content/theorems/stepanov.js';
+import { splitSquare } from '../site/js/content/theorems/gaussianprimes.js';
+import { thetaVal } from '../site/js/content/theorems/theta.js';
 
 const checkQ = (q, where) => {
   assert.ok(q.prompt && q.explain, `${where}: prompt/explain`);
@@ -222,6 +224,22 @@ test('Stepanov parameters: unknowns beat equations and bound stays under p/2 + 5
     assert.ok(2 * r.A + 3 < p, `p = ${p}: 2A + 3 < p`);
     assert.ok(r.unknowns > r.equations, `p = ${p}: unknowns ${r.unknowns} > equations ${r.equations}`);
     assert.ok(r.sBound < p / 2 + 5 * Math.sqrt(p), `p = ${p}: bound ${r.sBound}`);
+  }
+});
+
+test('Gaussian primes: p ≡ 1 (mod 4) splits into two squares and p ≡ 3 (mod 4) stays inert', () => {
+  for (const p of [5, 13, 17, 29, 37, 41, 53]) {
+    const pair = splitSquare(p);
+    assert.ok(pair && pair[0] * pair[0] + pair[1] * pair[1] === p, `p = ${p} should split`);
+  }
+  for (const p of [3, 7, 11, 19, 23, 31, 43]) {
+    assert.equal(splitSquare(p), null, `p = ${p} should stay inert`);
+  }
+});
+
+test('Jacobi theta symmetry: θ(1/t) = √t · θ(t)', () => {
+  for (const t of [0.25, 0.5, 1, 2, 4]) {
+    assert.ok(Math.abs(thetaVal(1 / t) - Math.sqrt(t) * thetaVal(t)) < 1e-12, `t = ${t}`);
   }
 });
 

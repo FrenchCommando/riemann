@@ -50,10 +50,10 @@ export default {
     caption: r`The complex $s$-plane. The non-trivial zeros lie in the shaded strip $0 \lt \operatorname{Re} s \lt 1$; the first ones, at heights $14.13, 21.02, 25.01, \dots$, sit on the line $\operatorname{Re} s = \frac12$. RH says they all do.`,
   },
   prereqs: ['complex', 'series', 'logarithm', 'primes'],
-  requiresTheorems: ['chebyshev', 'landau', 'stepanov'],
+  requiresTheorems: ['chebyshev', 'landau', 'stepanov', 'gaussianprimes', 'theta'],
   tagline: r`How regular are the primes? From Euclid to the zeros of $\zeta$.`,
   status: 'Machine-checked proof, Nov 2026',
-  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds, von Mangoldt's formula, Landau's one-sided theorem and Stepanov's method. The analytic steps below are cited rather than proved here (they need complex analysis). The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
+  intro: r`This is the destination the number-theory track has been heading for: Euclid, Euler's product, Chebyshev's bounds, von Mangoldt's formula, Jacobi's theta function (which proves the functional equation below), Gaussian inert primes, Landau's one-sided theorem and Stepanov's method. The remaining analytic and automorphic steps are cited with sources. The final steps walk through the two-stage architecture of the November 2026 machine-checked proof, what has been verified, and what it unlocks.`,
   steps: [
     {
       title: 'ζ on the complex plane',
