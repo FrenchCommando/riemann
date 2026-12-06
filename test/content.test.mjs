@@ -22,6 +22,7 @@ import { bushDim, hairbrushDim } from '../site/js/content/theorems/hairbrush.js'
 import { burgersBlowup, coleHopfResidual } from '../site/js/content/theorems/burgers.js';
 import { bsCall, normCdf } from '../site/js/content/theorems/blackscholes.js';
 import { bvdmSplit, exactSecondMoment } from '../site/js/content/theorems/bvdm.js';
+import { cosCall } from '../site/js/content/theorems/cos.js';
 import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
@@ -382,6 +383,15 @@ test('Bos-Vandermark: linear split matches exact forward and O(D*V) variance', (
   // Difference is O(D^2 * V) = (d0*d1 - q)*V, while linear-in-S0 O(S0*D*V) cancels!
   const rel = Math.abs(exactVar - bvdmVar) / (V * S0 * S0);
   assert.ok(rel < 1e-3, `variance mismatch ${rel}`);
+});
+
+test('COS method: exponential convergence to Black-Scholes price', () => {
+  const F = 100, K = 105, v = 0.16;
+  const ref = cosCall(F, K, v, 128);
+  assert.ok(Math.abs(cosCall(F, K, v, 32) - ref) < 1e-4);
+  assert.ok(Math.abs(cosCall(F, K, v, 48) - ref) < 1e-11);
+  assert.ok(Math.abs(cosCall(F, K, v, 64) - ref) < 1e-14);
+  assert.ok(Math.abs(ref - bsCall(F, K, v)) < 1e-6);
 });
 
 test('Cash dividends BCH: 3-dividend reduction preserves m0..m3 with 0 < tau < 1 and nonnegative weights', () => {

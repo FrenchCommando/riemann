@@ -100,6 +100,7 @@ export default {
 - At each ex-date $t_i$, one matrix-vector product (or FFT) handles the exact cash shift $S \mapsto S - D_i$ and the exact American early-exercise boundary $V(S, t_i^-) = \max\big(V(S - D_i, t_i^+),\, S - K\big)$.
 - **Cost:** $O(n N^2)$ (or $O(n N \log N)$ with FFT), linear in the number of dividends $n$ — far slower than 0D BVDM, slightly slower than 1D BCH, but **exact** for arbitrary $n$, exact for American options, and extensible to jump-diffusion and stochastic-vol models!`,
       concepts: ['fourier'],
+      subpaths: ['cos'],
       check: {
         prompt: r`Why can't a 3-dividend BCH reduction price an **American** call with 12 quarterly dividends accurately?`,
         options: [
