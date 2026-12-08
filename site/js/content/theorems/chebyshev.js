@@ -120,6 +120,7 @@ Sanity check, $n = 50$: the bound gives $\pi(100) \ge 0.693 \cdot 100 / 4.605 - 
 
 This course's arc: Euclid (infinitely many) → Euler (the product, $\sum 1/p = \infty$) → Chebyshev (the right order of growth) → Riemann (the exact asymptotics, and the open problem).`,
       concepts: ['logarithm', 'primes'],
+      subpaths: ['bertrand', 'pnt'],
     },
   ],
   takeaway: r`Find a number that is provably large yet provably made only of small primes; comparing the two bounds counts the primes.`,

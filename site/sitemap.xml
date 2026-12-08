@@ -9,6 +9,8 @@
   <url><loc>https://riemann.http.nyc/p/cantor</loc></url>
   <url><loc>https://riemann.http.nyc/p/cantorpower</loc></url>
   <url><loc>https://riemann.http.nyc/p/halting</loc></url>
+  <url><loc>https://riemann.http.nyc/p/eulerformula</loc></url>
+  <url><loc>https://riemann.http.nyc/p/fivecolour</loc></url>
   <url><loc>https://riemann.http.nyc/p/eirrational</loc></url>
   <url><loc>https://riemann.http.nyc/p/fermat</loc></url>
   <url><loc>https://riemann.http.nyc/p/lagrange</loc></url>
@@ -22,7 +24,9 @@
   <url><loc>https://riemann.http.nyc/p/primes3mod4</loc></url>
   <url><loc>https://riemann.http.nyc/p/quadraticreciprocity</loc></url>
   <url><loc>https://riemann.http.nyc/p/euler</loc></url>
+  <url><loc>https://riemann.http.nyc/p/dirichlet</loc></url>
   <url><loc>https://riemann.http.nyc/p/chebyshev</loc></url>
+  <url><loc>https://riemann.http.nyc/p/bertrand</loc></url>
   <url><loc>https://riemann.http.nyc/p/triples</loc></url>
   <url><loc>https://riemann.http.nyc/p/flt4</loc></url>
   <url><loc>https://riemann.http.nyc/p/vonmangoldt</loc></url>
@@ -33,6 +37,7 @@
   <url><loc>https://riemann.http.nyc/p/flt3</loc></url>
   <url><loc>https://riemann.http.nyc/p/theta</loc></url>
   <url><loc>https://riemann.http.nyc/p/mertens</loc></url>
+  <url><loc>https://riemann.http.nyc/p/pnt</loc></url>
   <url><loc>https://riemann.http.nyc/p/heat</loc></url>
   <url><loc>https://riemann.http.nyc/p/burgers</loc></url>
   <url><loc>https://riemann.http.nyc/p/blackscholes</loc></url>
@@ -51,5 +56,6 @@
   <url><loc>https://riemann.http.nyc/p/navierstokes</loc></url>
   <url><loc>https://riemann.http.nyc/p/galois</loc></url>
   <url><loc>https://riemann.http.nyc/p/kakeya</loc></url>
+  <url><loc>https://riemann.http.nyc/p/fourcolour</loc></url>
   <url><loc>https://riemann.http.nyc/p/dividends</loc></url>
 </urlset>

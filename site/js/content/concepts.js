@@ -628,6 +628,23 @@ Example: send every bit three times. The codewords $000$ and $111$ are at distan
       explain: r`$2t \lt 5$ gives $t \le 2$. With $3$ errors the received string could be closer to a different codeword ($3 + 2 = 5$).`,
     },
   },
+  {
+    id: 'graphs',
+    name: 'Graphs & planar drawings',
+    prereqs: ['induction'],
+    summary: 'Vertices joined by edges; degrees; drawings in the plane without crossings, and their faces.',
+    primer: r`A **graph** is a set of **vertices** with some pairs joined by **edges**. The **degree** of a vertex is the number of edges at it. Each edge has two ends, so the degrees add up to twice the number of edges: $\sum_v \deg v = 2E$.
+
+A graph is **planar** if it can be drawn in the plane with no two edges crossing. A drawing cuts the plane into regions called **faces**, including the unbounded outer one. A cube's edges, drawn as a small square inside a big one with the corners joined, form a planar graph with $8$ vertices, $12$ edges and $6$ faces.
+
+A **colouring** gives each vertex a colour so that the two ends of every edge differ. Colouring a map so that neighbouring countries differ is the same as colouring the graph with a vertex per country and an edge per shared border.`,
+    q: {
+      prompt: r`A graph has $5$ vertices of degree $4$. How many edges does it have?`,
+      options: [r`$10$`, r`$20$`, r`$5$`],
+      answer: 0,
+      explain: r`The degrees add up to $5 \times 4 = 20 = 2E$, so $E = 10$. (This is $K_5$: every pair of vertices joined.) $20$ counts each edge twice, once from each end.`,
+    },
+  },
 ];
 
 export const conceptById = Object.fromEntries(concepts.map((c) => [c.id, c]));

@@ -170,8 +170,8 @@ Tao called the paper a historic breakthrough, and Nets Katz called it a solution
       },
     },
     {
-      title: 'Status, November 2026',
-      claim: r`Hong Wang received a Fields Medal on 23 July 2026, in part for this work. In autumn 2026 OpenAI posted preprints claiming the four-dimensional case and Sogge's local smoothing conjecture, from which they derive Kakeya, in its maximal-function form, in every dimension. As of November no expert assessment of either has been reported.`,
+      title: 'Status, early December 2026',
+      claim: r`Hong Wang received a Fields Medal on 23 July 2026, in part for this work. In autumn 2026 OpenAI posted preprints claiming the four-dimensional case and Sogge's local smoothing conjecture, from which they derive Kakeya, in its maximal-function form, in every dimension. As of early December, the sources consulted here report no expert assessment of either.`,
       cited: r`ICM 2026, Philadelphia; OpenAI, Every four-dimensional Kakeya set has full Hausdorff dimension (dated 24 Sep 2026) and Local smoothing for the Euclidean wave equation (dated 25 Oct 2026); Scientific American, 6 October 2026`,
       why: r`The three-dimensional proof is accepted by experts, and its sticky half is published. The local smoothing preprint is 59 pages; OpenAI's catalogue lists its main theorems, including that every Kakeya set has full Hausdorff dimension, as formalized in Lean. The four-dimensional preprint, 175 pages, has no Lean entry of its own. OpenAI calls the collection raw research data and warns that its unformalized results could have issues.`,
       detail: r`What each claim says, from the preprints themselves:

@@ -23,6 +23,10 @@ import { burgersBlowup, coleHopfResidual } from '../site/js/content/theorems/bur
 import { bsCall, normCdf } from '../site/js/content/theorems/blackscholes.js';
 import { bvdmSplit, exactSecondMoment } from '../site/js/content/theorems/bvdm.js';
 import { cosCall } from '../site/js/content/theorems/cos.js';
+import { divides as bertrandDivides, chain as bertrandChain } from '../site/js/content/theorems/bertrand.js';
+import { counts as mod4Counts } from '../site/js/content/theorems/dirichlet.js';
+import { thetaRatio, piRatio } from '../site/js/content/theorems/pnt.js';
+import { rimCls } from '../site/js/content/theorems/fourcolour.js';
 import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
@@ -426,4 +430,100 @@ test('formatter: escapes HTML outside math, keeps lists', () => {
   assert.match(block('a < b'), /a &lt; b/);
   assert.match(block('x\n\n- one\n- two'), /<ul><li>one<\/li><li>two<\/li><\/ul>/);
   assert.match(inline('**bold** and *it*'), /<strong>bold<\/strong> and <em>it<\/em>/);
+});
+
+const sieve = (n) => {
+  const composite = new Uint8Array(n + 1);
+  for (let i = 2; i * i <= n; i++) if (!composite[i]) for (let j = i * i; j <= n; j += i) composite[j] = 1;
+  return (k) => k >= 2 && !composite[k];
+};
+const binomial = (n, k) => { let c = 1n; for (let i = 1n; i <= BigInt(k); i++) c = (c * (BigInt(n) - BigInt(k) + i)) / i; return c; };
+const multiplicity = (big, p) => { let v = 0; for (let b = big; b % BigInt(p) === 0n; b /= BigInt(p)) v++; return v; };
+
+test("Bertrand: the prime chain, Erdős's threshold 468, and the gap in the binomial's factors", () => {
+  const isPrime = sieve(100000);
+  bertrandChain.forEach((q, i) => {
+    assert.ok(isPrime(q), `${q} prime`);
+    if (i) assert.ok(q < 2 * bertrandChain[i - 1], `${q} < 2 * ${bertrandChain[i - 1]}`);
+  });
+  assert.ok(bertrandChain.at(-1) > 468, 'chain reaches past the threshold');
+  const holds = (n) => (n / 3) * Math.log(4) <= (1 + Math.sqrt(2 * n)) * Math.log(2 * n);
+  assert.ok(holds(467));
+  for (let n = 468; n <= 100000; n++) assert.ok(!holds(n), `inequality should fail at ${n}`);
+  const c30 = binomial(30, 15);
+  assert.equal(c30, 155117520n);
+  for (let p = 2; p <= 30; p++) if (isPrime(p)) assert.equal(c30 % BigInt(p) === 0n, bertrandDivides.has(p), `p = ${p}`);
+  for (let n = 3; n <= 300; n++) {
+    const c = binomial(2 * n, n);
+    for (let p = 2; p <= 2 * n; p++) {
+      if (!isPrime(p)) continue;
+      const v = multiplicity(c, p);
+      assert.ok(p ** v <= 2 * n, `p^v <= 2n for n = ${n}, p = ${p}`);
+      if (3 * p > 2 * n && p <= n) assert.equal(v, 0, `n = ${n}, p = ${p} in (2n/3, n]`);
+      if (p > n) assert.equal(v, 1, `n = ${n}, p = ${p} in (n, 2n]`);
+    }
+  }
+  assert.equal(multiplicity(binomial(40, 20), 13), 1);
+});
+
+test('Dirichlet: prime counts mod 4 in the figure, and where 1 mod 4 first leads', () => {
+  const isPrime = sieve(1000000);
+  for (const [x, a, b] of mod4Counts) {
+    let ones = 0, threes = 0;
+    for (let p = 3; p <= x; p++) if (isPrime(p)) (p % 4 === 1 ? ones++ : threes++);
+    assert.deepEqual([ones, threes], [a, b], `x = ${x}`);
+  }
+  let ones = 0, threes = 0, first = 0;
+  for (let p = 3; !first; p++) if (isPrime(p)) { p % 4 === 1 ? ones++ : threes++; if (ones > threes) first = p; }
+  assert.equal(first, 26861);
+  let leibniz = 0;
+  for (let k = 0; k < 1e6; k++) leibniz += (k % 2 ? -1 : 1) / (2 * k + 1);
+  assert.ok(Math.abs(leibniz - Math.PI / 4) < 1e-5 && leibniz >= 2 / 3);
+});
+
+test('PNT: θ(x)/x and π(x) log x / x in the figure', () => {
+  const isPrime = sieve(1000000);
+  const xs = Array.from({ length: 41 }, (_, i) => Math.round(10 ** ((i + 8) / 8)));
+  let theta = 0, count = 0, i = 0;
+  for (let n = 2; i < xs.length; n++) {
+    if (isPrime(n)) { theta += Math.log(n); count++; }
+    while (i < xs.length && xs[i] === n) {
+      assert.ok(Math.abs(thetaRatio[i] - theta / n) < 6e-4, `θ at ${n}`);
+      assert.ok(Math.abs(piRatio[i] - (count * Math.log(n)) / n) < 6e-4, `π at ${n}`);
+      i++;
+    }
+  }
+});
+
+test('Four colours: the wheel is properly coloured and its rim needs three colours', () => {
+  const hub = 'f-d3';
+  rimCls.forEach((c, i) => {
+    assert.notEqual(c, rimCls[(i + 1) % rimCls.length], `rim ${i}`);
+    assert.notEqual(c, hub, `spoke ${i}`);
+  });
+  assert.equal(new Set(rimCls).size, 3);
+  assert.equal(rimCls.length % 2, 1, 'odd rim');
+});
+
+test('Lemniscate sine: derivatives 1, −12, 3024, −4390848 and divisibility by inert primes', () => {
+  // sl'' = −2 sl³ with sl(0) = 0, sl'(0) = 1: build the derivatives A_k at 0 from that ODE.
+  const fact = [1n]; for (let k = 1n; k <= 40n; k++) fact.push(fact.at(-1) * k);
+  const A = [0n, 1n];
+  for (let k = 0; k + 2 <= 33; k++) {
+    let cube = 0n;
+    for (let i = 0; i <= k; i++) for (let j = 0; i + j <= k; j++) {
+      const l = k - i - j;
+      cube += (fact[k] / (fact[i] * fact[j] * fact[l])) * A[i] * A[j] * A[l];
+    }
+    A.push(-2n * cube);
+  }
+  assert.deepEqual([A[1], A[5], A[9], A[13]], [1n, -12n, 3024n, -4390848n]);
+  assert.equal(3024n, 2n ** 4n * 3n ** 3n * 7n);
+  for (let a = 1; a <= 33; a++) {
+    if (a % 4 !== 1) { assert.equal(A[a], 0n, `A_${a}`); continue; }
+    for (const p of [3, 7, 11, 19, 23]) {
+      const need = Math.floor((a * p) / (p * p - 1));
+      assert.ok(multiplicity(A[a] < 0n ? -A[a] : A[a], p) >= need, `p = ${p}, a = ${a}`);
+    }
+  }
 });

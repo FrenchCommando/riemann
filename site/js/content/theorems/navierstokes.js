@@ -4,14 +4,15 @@ const r = String.raw;
 
 // Clay's four alternatives: rows are the domain, columns whether a force is allowed.
 const cell = (x, y, cls) => poly(`${x},${y} ${x + 120},${y} ${x + 120},${y + 70} ${x},${y + 70}`, cls);
-const grid = svg('0 0 340 200', "The Clay problem's four alternatives: A and B prove smoothness forever with no force, on R3 and on the torus; C and D prove blow-up with a smooth force, on R3 and on the torus. C and D are the ones claimed in 2026",
+const grid = svg('0 0 340 200', "The Clay problem's four alternatives: A and B prove smoothness forever with no force, on R3 and on the torus; C and D prove blow-up with a smooth force, on R3 and on the torus. A forced blow-up, claimed in September 2026, would settle C or D; an unforced one, claimed in November 2026, would settle C or D with zero force and refute A or B",
   cell(90, 50, 'f-tri'), cell(90, 120, 'f-tri'), cell(210, 50, 'f-sq'), cell(210, 120, 'f-sq'),
   text(150, 22, 'no force', 'f-sm'), text(150, 38, 'smooth forever', 'f-pt'),
   text(270, 22, 'smooth force', 'f-sm'), text(270, 38, 'blow-up', 'f-pt'),
   text(45, 85, 'ℝ³', 'f-sm'), text(45, 155, 'torus 𝕋³', 'f-sm'),
   text(150, 85, 'A', 'f-big'), text(150, 155, 'B', 'f-big'),
   text(270, 78, 'C', 'f-big'), text(270, 148, 'D', 'f-big'),
-  text(270, 102, 'claimed 2026', 'f-pt'), text(270, 172, 'claimed 2026', 'f-pt'),
+  text(270, 102, 'claimed Sep 2026', 'f-pt'), text(270, 172, 'claimed Sep 2026', 'f-pt'),
+  text(150, 102, 'Nov 2026: false?', 'f-pt'), text(150, 172, 'Nov 2026: false?', 'f-pt'),
   path('M210 50V190', 'f-mark'));
 
 export default {
@@ -23,13 +24,13 @@ export default {
   statement: r`Prove one of: smooth initial data in 3D always give a smooth solution for all time (A on $\mathbb{R}^3$, B on the torus, no external force), **or** some smooth data with a smooth force give a solution that breaks down in finite time (C on $\mathbb{R}^3$, D on the torus).`,
   figure: {
     svgs: [grid],
-    caption: r`Clay's four alternatives; any one of them solves the problem. The September 2026 claim is a blow-up result, so it targets C and D, which allow a smooth external force.`,
+    caption: r`Clay's four alternatives; any one of them solves the problem. The September 2026 claim is a blow-up with a smooth external force, so it targets C or D. The November 2026 claim is a blow-up with no force at all: if it stands, it settles C or D with $f = 0$ and shows that A or B is false, whichever matches its setting.`,
   },
   prereqs: ['vectorcalc', 'calculus'],
   requiresTheorems: ['energy', 'stretching3d'],
   tagline: r`Can a smooth fluid flow develop a singularity? Energy, scaling and the search for blow-up.`,
-  status: 'Forced blow-up claimed Sep 2026',
-  intro: r`The proofs on the way here showed what viscosity does alone (the heat equation), the one global bound in 3D and why scaling defeats it (energy), why 2D flows stay smooth (vorticity can't grow), and what 3D adds (vortex stretching, and that any blow-up is a vorticity blow-up). This roadmap covers what has been proved since Leray, why the problem resisted, the 20-year search for a blow-up, and the 2026 claim that one has been found, with what is and isn't settled.`,
+  status: 'Unforced blow-up claimed Nov 2026',
+  intro: r`The proofs on the way here showed what viscosity does alone (the heat equation), the one global bound in 3D and why scaling defeats it (energy), why 2D flows stay smooth (vorticity can't grow), and what 3D adds (vortex stretching, and that any blow-up is a vorticity blow-up). This roadmap covers what has been proved since Leray, why the problem resisted, the 20-year search for a blow-up, and the two 2026 claims that one has been found, first with a force and then without, with what is and isn't settled.`,
   steps: [
     {
       title: 'The question, precisely',
@@ -78,42 +79,68 @@ A related open question: are Leray's weak solutions unique? Buckmaster and Vicol
       subpaths: ['burgers', 'stretching3d'],
     },
     {
-      title: 'Status, November 2026',
-      claim: r`On 8 September 2026 OpenAI announced a proof, formalised in Lean, that a smooth solution driven by a smooth external force can blow up in finite time, which addresses alternatives C and D. As of November it has not been independently verified, and the Clay Institute has not ruled.`,
+      title: 'September 2026: a forced blow-up',
+      claim: r`On 8 September 2026 OpenAI announced a proof, formalised in Lean, that a smooth solution driven by a smooth external force can blow up in finite time, which addresses alternatives C and D. As of early December it has not been independently verified, and the Clay Institute has not ruled.`,
       cited: r`OpenAI, announcement of 8 Sep 2026; Clay Mathematics Institute statement; reporting listed below`,
       why: r`The announcement attributes the proof to a large group of AI agents running on an unreleased model, reaching the result in about 88 hours, followed by a Lean formalisation. The Clay Institute said the problem has "apparently been settled" but that its evaluation is unhurried; its rules require publication, two years and general acceptance.`,
       detail: r`What is reported, from the sources below:
-- **Scope.** The result uses a smooth force, so it is a C/D result. Critics, among them the mathematician Chris Budd, argue the problem "in its cleanest form", blow-up from the unforced equations, remains open, while noting that many expect forcing not to matter much.
-- **Verification.** Lean checks that the formal statement follows; whether the formal statement matches Clay's (boundary conditions, decay and regularity of the force) is exactly what human reviewers are now examining. The sources consulted here do not describe the blow-up mechanism in detail.
-- **Priority.** Tristan Buckmaster (NYU) and Levent Alpöge reported their own breakthrough on the problem in August 2026 after about a year of work, and raised questions about whether it influenced OpenAI's models; OpenAI says the proofs differ significantly.
-
-As with the Riemann Hypothesis entry: this is taken from the reporting listed below, written with Claude, and the situation is changing.`,
+- **Scope.** The result uses a smooth force, so it is a C/D result. Critics, among them the mathematician Chris Budd, argued the problem "in its cleanest form", blow-up from the unforced equations, remained open, while noting that many expect forcing not to matter much.
+- **Verification.** Lean checks that the formal statement follows; whether the formal statement matches Clay's (boundary conditions, decay and regularity of the force) is what human reviewers examine. The sources consulted here do not describe the blow-up mechanism in detail.
+- **Priority.** Tristan Buckmaster (NYU) and Levent Alpöge reported their own breakthrough on the problem in August 2026 after about a year of work, and raised questions about whether it influenced OpenAI's models; OpenAI says its investigation found Buckmaster's prompts could not have influenced its system, and that the proofs differ.`,
       concepts: [],
       check: {
-        prompt: r`Which of Clay's alternatives does the 2026 claim address?`,
+        prompt: r`Which of Clay's alternatives does the September claim address?`,
         options: [
-          r`C and D: finite-time blow-up with a smooth force`,
-          r`A and B: smoothness forever without a force`,
+          r`C or D: finite-time blow-up with a smooth force`,
+          r`A or B: smoothness forever without a force`,
           r`All four`,
         ],
         answer: 0,
-        explain: r`It is a blow-up construction that uses forcing. A and B (global smoothness without force) would contradict it only if the force were zero, so they aren't settled either way by this.`,
+        explain: r`It is a blow-up construction that uses forcing. A and B are about the equation with no force, so a forced blow-up says nothing about them.`,
+      },
+    },
+    {
+      title: 'November 2026: blow-up with no force',
+      claim: r`On 20 November 2026 Levent Alpöge (Anthropic) and Tristan Buckmaster (NYU) posted a 79-page paper and a Lean 4 formalisation claiming finite-time blow-up for the **unforced** incompressible Navier–Stokes equations in three dimensions. The numerical certificate the proof relies on has not been released, and no independent verification has been reported.`,
+      cited: r`Alpöge–Buckmaster, Finite-time blow-up for the Navier–Stokes equations (20 Nov 2026); Tao, blog post of 20 Nov 2026; reporting listed below`,
+      why: r`The strategy is the one the Euler work suggested: numerically build an approximate, discretely self-similar solution, then use rigorous perturbation theory to show an exact solution stays close to it and blows up. Terence Tao called the paper "technically human-readable" with a "broadly clear" strategy, while saying a properly written proof still needs more work.`,
+      detail: r`What is reported, from the paper's repository, Tao's post and the reporting below:
+- **What it would settle.** With $f = 0$ allowed in alternatives C and D, an unforced blow-up from smooth data satisfies them, and it also shows the corresponding smoothness statement, A or B, is false. That closes the "loophole" critics saw in the forced result. The sources consulted here don't state whether the setting is $\mathbb{R}^3$ or the torus, or the exact data class; the paper's Theorem 1.1 does.
+- **What is not yet checked.** The Lean library (about 2,270 files and 600,000 lines) checks the logical steps, but the rigorous computation with the numerical profile (interval arithmetic with 128-bit precision) sits outside it, and the certificate whose hash the paper gives is not yet public. A patch to the statements on 20 November was applied without rebuilding the package.
+- **How it was written.** Buckmaster wrote that the write-up is "unpolished and heavily LLM-assisted", posted quickly after being scooped in September; the authors say they used Claude and Codex throughout.
+- **Same day, same group.** Alpöge, Buckmaster and Matei Coiculescu posted a companion 55-page paper, also formalised in Lean, on blow-up for the unforced 3D Euler equations; and Alpöge announced the Lean proof of the Riemann Hypothesis described in that roadmap.
+
+As with the Riemann Hypothesis entry: this is taken from the sources listed below, written with Claude (Anthropic's model, which the authors used), and the situation is changing.`,
+      concepts: [],
+      check: {
+        prompt: r`If the November claim holds, what does it add to the September one?`,
+        options: [
+          r`It removes the force, so it answers the question in its cleanest form and refutes global smoothness (A or B)`,
+          r`Nothing: both use a smooth force`,
+          r`It proves solutions stay smooth forever`,
+        ],
+        answer: 0,
+        explain: r`A forced blow-up leaves open whether the fluid, left alone, can break down. An unforced one says it can, which is exactly the negation of A (or B, on the torus).`,
       },
     },
     {
       title: 'What would remain',
-      claim: r`Even if the forced blow-up stands, the unforced question (can a smooth flow, left alone, develop a singularity?) stays open, along with uniqueness of Leray's solutions and what a singularity means for real turbulence.`,
+      claim: r`Even if the blow-up claims stand: the exact rate and shape of singularities, whether they are stable or need finely tuned data, uniqueness of Leray's weak solutions after blow-up, and what a singularity means for real turbulence.`,
       cited: r`Fefferman 2000 (statement); Albritton–Brué–Colombo 2022 (forced non-uniqueness)`,
-      why: r`With $f = 0$, any blow-up must be powered by the initial energy alone, which decreases. Turning a forced construction into an unforced one means making the flow generate its own "forcing" from a larger-scale part of itself, which is the kind of self-similar cascade the Euler work suggests might be possible.`,
-      detail: r`Physically, a singularity in Navier–Stokes would mean the continuum model itself breaks down at small scales and must be replaced (by molecular dynamics, say) at least momentarily. Mathematically, it would explain why every regularity strategy failed: they were trying to prove something false. Either way, the Millennium problem as posed accepts a forced blow-up as a solution, so the prize question and the physics question have come apart.`,
+      why: r`A computer-assisted construction proves that one family of initial data blows up, near one numerically computed profile. It doesn't say how typical blow-up is, whether physically realistic flows come near it, or how solutions can be continued past the singular time.`,
+      detail: r`Physically, a singularity in Navier–Stokes would mean the continuum model itself breaks down at small scales and must be replaced (by molecular dynamics, say) at least momentarily. Mathematically, it explains why every regularity strategy failed: they were trying to prove something false, and Tao's averaged equation already showed where the energy cascade could go. For the prize, Clay's rules still require publication, two years and general acceptance before either claim can be recognised.`,
       concepts: ['vectorcalc'],
     },
   ],
-  takeaway: r`Smoothness proofs need a quantity that beats scaling; the only global one, energy, loses. The search therefore turned to constructing a self-similar cascade, and in 2026 a forced blow-up was claimed.`,
+  takeaway: r`Smoothness proofs need a quantity that beats scaling; the only global one, energy, loses. The search therefore turned to constructing a self-similar cascade, and in 2026 blow-up was claimed, first with a force and then, in November, without one.`,
   sources: [
     { label: 'Navier–Stokes existence and smoothness (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness' },
     { label: 'Plus Magazine: A millennium problem solved by AI?', url: 'https://plus.maths.org/navier-stokes-millennium-problem-solved-ai' },
     { label: 'Simon Willison, 8 Sep 2026: Some thoughts on the Navier–Stokes Millennium Prize Problem', url: 'https://simonwillison.net/2026/Sep/8/on-navier-stokes/' },
+    { label: 'Alpöge and Buckmaster, Finite-time blow-up for the Navier–Stokes equations: paper and Lean formalisation (GitHub, 20 Nov 2026)', url: 'https://github.com/tristanbuckmaster/navier-stokes' },
+    { label: 'Terence Tao, 20 Nov 2026: Unforced Euler singularity, unforced Navier–Stokes singularity, and the Generalized Riemann Hypothesis', url: 'https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/' },
+    { label: 'Scientific American, 20 Nov 2026: After months of controversy, AI finally solved the "real" Navier–Stokes problem', url: 'https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/' },
+    { label: 'The Next Web, 21 Nov 2026: Navier–Stokes can blow up with no outside force, Buckmaster and Alpöge say', url: 'https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge' },
     { label: 'Millennium Prize Problems (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Millennium_Prize_Problems' },
   ],
 };

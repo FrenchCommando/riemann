@@ -39,7 +39,7 @@ const CSS = `
     background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--accent); padding: 38px 40px; }
   .og.wide { display: block; padding: 0; }
   .og.wide .og-head { position: absolute; top: 24px; left: 34px; }
-  .og.wide .og-map { position: absolute; inset: 66px 0 -14px; }
+  .og.wide .og-map { position: absolute; inset: 84px 0 6px; }
   .og-text { display: flex; flex-direction: column; min-width: 0; }
   .og-brand { font: 700 30px var(--hand); }
   .og-eyebrow { font: 700 26px var(--hand); color: var(--accent); margin-top: 26px; }

@@ -109,6 +109,7 @@ If $q = p_i$: $q \mid 4p_1 \cdots p_n$ and $q \mid N$, so $q$ divides their diff
 
 Dirichlet (1837) defined $L(s, \chi) = \sum \chi(n) n^{-s}$, an Euler-product generalisation of $\zeta(s)$ that filters by residue class, and showed $\sum_{p \equiv a \ (m)} 1/p$ diverges — exactly the strategy of Euler's proof in this course, refined.`,
       concepts: ['primes'],
+      subpaths: ['dirichlet'],
     },
   ],
   takeaway: r`Pick the constant so $N$ lands in the target class, then use that the other class is closed under multiplication.`,

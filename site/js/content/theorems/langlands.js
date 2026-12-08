@@ -99,7 +99,7 @@ A rule of this shape, where how a polynomial factors mod $p$ is decided by a con
 
 Class field theory is the full abelian reciprocity law: every abelian Galois group is described by congruence conditions. In Langlands's language, these conditions are characters $\chi : (\mathbb Z/N)^\times \to \mathbb C^\times$, the "automorphic forms for $\mathrm{GL}_1$", and their $L$-functions $\sum \chi(n) n^{-s}$ are Dirichlet's, the same ones from the primes-in-progressions proof.`,
       concepts: ['modular', 'groups'],
-      subpaths: ['cyclicunits'],
+      subpaths: ['cyclicunits', 'dirichlet'],
     },
     {
       title: 'When they are not: a cubic and a q-series',
