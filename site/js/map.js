@@ -14,10 +14,35 @@ export function layout(theorems) {
   const depth = {};
   const d = (id) => (depth[id] ??= Math.max(-1, ...(byId[id].requiresTheorems ?? []).map(d)) + 1);
   theorems.forEach((t) => d(t.id));
-  const cols = [];
-  theorems.forEach((t) => (cols[depth[t.id]] ??= []).push(t.id));
   const children = Object.fromEntries(theorems.map((t) => [t.id, []]));
   theorems.forEach((t) => (t.requiresTheorems ?? []).forEach((p) => children[p].push(t.id)));
+
+  // Destinations are summits: each roadmap moves to the last column, or just left of
+  // the roadmaps that build on it.
+  const last = Math.max(...Object.values(depth));
+  const roadmaps = theorems.filter((t) => t.kind === 'roadmap');
+  for (const t of [...roadmaps].reverse()) depth[t.id] = Math.min(last, ...children[t.id].map((k) => depth[k] - 1));
+  // That leaves room to even out the columns. A proof may move one column right if
+  // everything built on it stays further right, it stays left of every destination
+  // whose route uses it (as a step or a subpath), and the column it moves into is
+  // shorter by two or more.
+  const limit = Object.fromEntries(theorems.map((t) => [t.id, last]));
+  for (const g of roadmaps) {
+    const route = E.pathTo(theorems, g.id);
+    const ids = new Set(route.flatMap((t) => [t.id, ...t.steps.flatMap((s) => s.subpaths ?? [])]));
+    ids.forEach((id) => (limit[id] = Math.min(limit[id], depth[g.id])));
+  }
+  const count = (c) => theorems.reduce((n, t) => n + (depth[t.id] === c), 0);
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const t of [...theorems].reverse()) {
+      const c = depth[t.id];
+      if (t.kind === 'roadmap' || c + 1 >= limit[t.id] || count(c + 1) + 2 > count(c)) continue;
+      if (children[t.id].every((k) => depth[k] >= c + 2)) { depth[t.id] = c + 1; moved = true; }
+    }
+  }
+  const cols = [];
+  theorems.forEach((t) => (cols[depth[t.id]] ??= []).push(t.id));
 
   const rank = {};
   const setRanks = () => cols.forEach((c) => c.forEach((id, i) => (rank[id] = i - (c.length - 1) / 2)));
