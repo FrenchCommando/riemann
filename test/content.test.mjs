@@ -527,3 +527,21 @@ test('Lemniscate sine: derivatives 1, −12, 3024, −4390848 and divisibility b
     }
   }
 });
+
+test('Descartes and χ: Platonic defects add to 4π, and the glued 3 × 3 torus grid has χ = 0', () => {
+  // [V, E, F, faces at a vertex, sides per face]
+  for (const [V, E, F, m, n] of [[4, 6, 4, 3, 3], [8, 12, 6, 3, 4], [6, 12, 8, 4, 3], [20, 30, 12, 3, 5], [12, 30, 20, 5, 3]]) {
+    assert.equal(V - E + F, 2);
+    const defect = 2 * Math.PI - (m * (n - 2) * Math.PI) / n;
+    assert.ok(Math.abs(V * defect - 4 * Math.PI) < 1e-12, `${V} vertices`);
+  }
+  // Grid points (i, j) mod 3 on the glued square; edges and faces likewise.
+  const k = 3, key = (i, j) => `${((i % k) + k) % k},${((j % k) + k) % k}`;
+  const verts = new Set(), edges = new Set();
+  for (let i = 0; i <= k; i++) for (let j = 0; j <= k; j++) {
+    verts.add(key(i, j));
+    if (i < k) edges.add(`h${key(i, j)}`);
+    if (j < k) edges.add(`v${key(i, j)}`);
+  }
+  assert.deepEqual([verts.size, edges.size, k * k], [9, 18, 9]);
+});

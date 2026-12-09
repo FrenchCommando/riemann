@@ -645,6 +645,44 @@ A **colouring** gives each vertex a colour so that the two ends of every edge di
       explain: r`The degrees add up to $5 \times 4 = 20 = 2E$, so $E = 10$. (This is $K_5$: every pair of vertices joined.) $20$ counts each edge twice, once from each end.`,
     },
   },
+  {
+    id: 'surfaces',
+    name: 'Surfaces & genus',
+    prereqs: ['graphs'],
+    summary: 'Closed surfaces up to continuous deformation: sphere, torus, more handles; building them by gluing polygons.',
+    primer: r`A **closed surface** is a finite, boundaryless 2-dimensional shape in which every point has a neighbourhood that looks like a piece of the plane: the sphere, the torus (surface of a doughnut), the surface of a pretzel. Two surfaces count as the same (**homeomorphic**) if one can be deformed into the other continuously, with continuous inverse: stretching and bending are allowed, cutting and gluing aren't.
+
+The **genus** $g$ is the number of handles: $0$ for the sphere, $1$ for the torus, $2$ for a two-holed doughnut. A cube's surface is a sphere, a coffee mug's is a torus.
+
+Surfaces can be built by **gluing polygons** along their edges. Glue the opposite sides of a square, top to bottom and left to right, keeping the arrows aligned, and you get a torus.`,
+    q: {
+      prompt: r`Which surface is homeomorphic to the surface of a cube?`,
+      options: [r`The sphere`, r`The torus`, r`Neither: the cube has corners`],
+      answer: 0,
+      explain: r`Inflate the cube like a balloon: corners and edges smooth out continuously, and no handle appears. Homeomorphisms don't care about corners, only about holes.`,
+    },
+  },
+  {
+    id: 'homotopy',
+    name: 'Loops & homotopy',
+    prereqs: ['functions', 'groups'],
+    summary: 'Loops in a space, deforming one into another, and the fundamental group.',
+    primer: r`A **loop** in a space $X$ is a continuous map $\gamma : [0, 1] \to X$ with $\gamma(0) = \gamma(1)$, a closed path starting and ending at a base point. Two loops are **homotopic** if one can be continuously deformed into the other, keeping the base point fixed: a continuous $H(s, t)$ with $H(\cdot, 0) = \gamma_0$ and $H(\cdot, 1) = \gamma_1$.
+
+Following one loop and then another gives a loop, and on homotopy classes this is a group operation: the **fundamental group** $\pi_1(X)$. The identity is the constant loop; the inverse runs a loop backwards.
+
+A space is **simply connected** if every loop can be shrunk to a point, i.e. $\pi_1(X)$ is trivial. The plane and the sphere are; on a torus, a loop around the hole can't be shrunk.`,
+    q: {
+      prompt: r`In the plane minus the origin, can a circle around the origin be shrunk to a point?`,
+      options: [
+        r`No: it would have to pass through the missing origin`,
+        r`Yes: shrink its radius to $0$`,
+        r`Yes, but only if it's small`,
+      ],
+      answer: 0,
+      explain: r`Shrinking the radius ends at the origin, which isn't in the space. A circle around the origin winds once around the hole, and the winding number can't change under continuous deformation, which is what the proof about $\pi_1$ of the circle makes precise.`,
+    },
+  },
 ];
 
 export const conceptById = Object.fromEntries(concepts.map((c) => [c.id, c]));

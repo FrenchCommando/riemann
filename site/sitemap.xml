@@ -11,6 +11,9 @@
   <url><loc>https://riemann.http.nyc/p/halting</loc></url>
   <url><loc>https://riemann.http.nyc/p/eulerformula</loc></url>
   <url><loc>https://riemann.http.nyc/p/fivecolour</loc></url>
+  <url><loc>https://riemann.http.nyc/p/eulerchar</loc></url>
+  <url><loc>https://riemann.http.nyc/p/descartes</loc></url>
+  <url><loc>https://riemann.http.nyc/p/fundamentalgroup</loc></url>
   <url><loc>https://riemann.http.nyc/p/eirrational</loc></url>
   <url><loc>https://riemann.http.nyc/p/fermat</loc></url>
   <url><loc>https://riemann.http.nyc/p/lagrange</loc></url>
@@ -57,5 +60,6 @@
   <url><loc>https://riemann.http.nyc/p/galois</loc></url>
   <url><loc>https://riemann.http.nyc/p/kakeya</loc></url>
   <url><loc>https://riemann.http.nyc/p/fourcolour</loc></url>
+  <url><loc>https://riemann.http.nyc/p/poincare</loc></url>
   <url><loc>https://riemann.http.nyc/p/dividends</loc></url>
 </urlset>

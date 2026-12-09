@@ -57,16 +57,20 @@ import pnt from './theorems/pnt.js';
 import eulerformula from './theorems/eulerformula.js';
 import fivecolour from './theorems/fivecolour.js';
 import fourcolour from './theorems/fourcolour.js';
+import eulerchar from './theorems/eulerchar.js';
+import descartes from './theorems/descartes.js';
+import fundamentalgroup from './theorems/fundamentalgroup.js';
+import poincare from './theorems/poincare.js';
 
 export { concepts, conceptById } from './concepts.js';
 // Roadmaps (kind: 'roadmap') come last: they map a proof too long to walk
 // through, proving what fits and citing the rest.
 export const theorems = [
-  pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting, eulerformula, fivecolour,
+  pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting, eulerformula, fivecolour, eulerchar, descartes, fundamentalgroup,
   eirrational, fermat, lagrange, cauchy, eisenstein, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
   primes3mod4, quadraticreciprocity, euler, dirichlet, chebyshev, bertrand,
   triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, pnt, heat, burgers, blackscholes, bvdm, cos, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
-  flt, langlands, rh, navierstokes, galois, kakeya, fourcolour, dividends,
+  flt, langlands, rh, navierstokes, galois, kakeya, fourcolour, poincare, dividends,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
 // Short names for the map on the home page (plain text, no math).
@@ -82,6 +86,7 @@ export const labels = {
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',
   galois: 'Galois', besicovitch: 'Needle', cordoba: 'Plane Kakeya', hairbrush: 'Hairbrush', dvir: 'Dvir', kakeya: 'Kakeya',
   bertrand: 'Bertrand', dirichlet: 'Dirichlet', pnt: 'PNT', eulerformula: 'V − E + F', fivecolour: '5 colours', fourcolour: 'Four colours',
+  eulerchar: 'χ = 2 − 2g', descartes: 'Descartes', fundamentalgroup: 'π₁(circle)', poincare: 'Poincaré',
 };
 
 // Destinations: the roadmaps. Every other proof is a building block on the way
