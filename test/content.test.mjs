@@ -27,7 +27,8 @@ import { divides as bertrandDivides, chain as bertrandChain } from '../site/js/c
 import { counts as mod4Counts } from '../site/js/content/theorems/dirichlet.js';
 import { thetaRatio, piRatio } from '../site/js/content/theorems/pnt.js';
 import { rimCls } from '../site/js/content/theorems/fourcolour.js';
-import { toyOrders, toyFact, toySize, toyForced } from '../site/js/content/theorems/rh.js';
+import { toyOrders, toyFact, toySize, toyForced, remQ, remD, remPhi, remC, remSqrt } from '../site/js/content/theorems/rh.js';
+import { sampledT, sampledRatio } from '../site/js/content/theorems/fourthpowers.js';
 import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
@@ -527,6 +528,68 @@ test('Lemniscate sine: derivatives 1, −12, 3024, −4390848 and divisibility b
       assert.ok(multiplicity(A[a] < 0n ? -A[a] : A[a], p) >= need, `p = ${p}, a = ${a}`);
     }
   }
+});
+
+// The RH proof's prime sum (Q = 18480, d = 9239) up to `top`: returns R(y) for increasing y,
+// R(y) = sum_{n <= y} w(n)(1/n - 1/y) - log y / phi(Q) - c.
+const rhRemainder = (top) => {
+  const modPow = (base, exp, mod) => {
+    let result = 1n, b = BigInt(base) % BigInt(mod), e = BigInt(exp);
+    const m = BigInt(mod);
+    for (; e > 0n; e >>= 1n, b = (b * b) % m) if (e & 1n) result = (result * b) % m;
+    return result;
+  };
+  const isPrime = (n) => {
+    if (n < 2) return false;
+    for (const p of [2, 3, 5, 7, 11, 13]) if (n % p === 0) return n === p;
+    let odd = n - 1, twos = 0;
+    while (odd % 2 === 0) { odd /= 2; twos++; }
+    return [2, 3, 5, 7, 11, 13].every((a) => {
+      let x = modPow(a, odd, n);
+      if (x === 1n || x === BigInt(n - 1)) return true;
+      for (let i = 1; i < twos; i++) { x = (x * x) % BigInt(n); if (x === BigInt(n - 1)) return true; }
+      return false;
+    });
+  };
+  const legendre = (n) => { const v = modPow(n % remD, (remD - 1) / 2, remD); return v === 0n ? 0 : v === 1n ? 1 : -1; };
+  const events = [];
+  for (let n = remQ + 1; n <= top; n += remQ) if (isPrime(n) && legendre(n) === -1) events.push([n, 2 * Math.log(n)]);
+  for (let p = 2; p * p <= top; p++) {
+    if (!isPrime(p)) continue;
+    for (let power = p * p, h = 2; power <= top; power *= p, h++) {
+      const weight = Math.log(p) * (1 - legendre(p) ** h);
+      if (power % remQ === 1 && weight) events.push([power, weight]);
+    }
+  }
+  events.sort((a, b) => a[0] - b[0]);
+  let inv = 0, total = 0, next = 0;
+  return (y) => {
+    for (; next < events.length && events[next][0] <= y; next++) { inv += events[next][1] / events[next][0]; total += events[next][1]; }
+    return inv - total / y - Math.log(y) / remPhi - remC;
+  };
+};
+
+test('RH prime sum: √y·R(y) for Q = 18480, d = 9239 matches the figure up to 10^8 and stays in [0, 0.26]', () => {
+  const top = 1e8, remainder = rhRemainder(top);
+  remSqrt.forEach((want, k) => {
+    const y = 10 ** (5 + k / 20);
+    if (y > top * 1.0001) return;
+    const got = Math.sqrt(y) * remainder(y);
+    assert.ok(Math.abs(got - want) < 0.003, `y = 10^${5 + k / 20}: ${got} vs ${want}`);
+  });
+  assert.equal(new Set(Array.from({ length: remQ }, (_, k) => k).filter((k) => [2, 3, 5, 7, 11].every((p) => k % p))).size, remPhi);
+  assert.ok(remSqrt.every((v) => v >= 0 && v <= 0.26));
+});
+
+test('Fourth-power criterion: B(T)/T² for the RH prime sum matches the figure up to T = 100 and stays below ½', () => {
+  const remainder = rhRemainder(1e8);
+  let sampled = 0;
+  for (let j = 1; j <= 100; j++) {
+    sampled += 4 * j ** 3 * remainder(j ** 4);
+    const i = sampledT.indexOf(j);
+    if (i >= 0) assert.ok(Math.abs(sampled / j ** 2 - sampledRatio[i]) < 0.003, `T = ${j}: ${sampled / j ** 2} vs ${sampledRatio[i]}`);
+  }
+  assert.ok(sampledRatio.every((v) => v > 0 && v < 0.5));
 });
 
 test('RH toy: lemniscate size and forced inert-prime divisibility match the figure; divisibility is about half', () => {

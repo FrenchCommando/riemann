@@ -39,6 +39,22 @@ const chainFig = svg('0 0 400 205', 'Two-box diagram of the 2026 proof engine. U
   text(307, 114, 'm ≈ √x, divide by m', 'f-pt'),
   text(307, 134, 'one-sided bound → RH', 'f-sm f-v'));
 
+// The proof's prime sum, computed: Q = 18480, d = 9239, w(n) = Lambda(n)(1 - (n/d)) on
+// n = 1 mod Q, S(y) = sum_{n <= y} w(n)(1/n - 1/y). remSqrt[k] is sqrt(y)(S(y) - log y/phi(Q) - c)
+// at y = 10^(5 + k/20), with c the limit, estimated from y up to 1e11 (accurate to about 1e-8).
+// Recomputed up to 1e8 in test/content.test.mjs.
+export const remQ = 18480, remD = 9239, remPhi = 3840, remC = -0.00372176;
+export const remSqrt = [0.229, 0.232, 0.235, 0.238, 0.24, 0.242, 0.243, 0.243, 0.242, 0.245, 0.248, 0.25, 0.251, 0.25, 0.248, 0.244, 0.239, 0.231, 0.222, 0.216, 0.211, 0.206, 0.202, 0.198, 0.194, 0.19, 0.187, 0.187, 0.188, 0.186, 0.183, 0.182, 0.18, 0.181, 0.183, 0.185, 0.187, 0.189, 0.191, 0.193, 0.195, 0.194, 0.188, 0.181, 0.176, 0.173, 0.17, 0.167, 0.162, 0.156, 0.153, 0.145, 0.138, 0.129, 0.122, 0.115, 0.106, 0.1, 0.095, 0.09, 0.081, 0.07, 0.06, 0.053, 0.043, 0.035, 0.029, 0.023, 0.019, 0.016, 0.013, 0.009, 0.006, 0.005, 0.004, 0.004, 0.009, 0.016, 0.023, 0.032, 0.041];
+const RX = (k) => 40 + k * 3.5, RY = (v) => 150 - v * 480;
+const remFig = svg('0 0 360 172', 'One curve against y from ten to the 5 to ten to the 9 on a log scale: the square root of y times the remainder of the proof\'s inert-prime sum. It stays between 0 and 0.25 throughout, so the remainder itself shrinks like one over the square root of y',
+  path(`M40 ${RY(0.25)}H320`, 'f-alt'),
+  path('M40 150H320M40 150V15', 'f-axis'),
+  line(remSqrt.map((v, k) => [RX(k), RY(v)]), 'f-c0'),
+  text(32, RY(0) + 4, '0', 'f-pt'), text(26, RY(0.25) + 4, '0.25', 'f-pt'),
+  ...[5, 6, 7, 8, 9].map((e) => text(RX(20 * (e - 5)), 166, `10${'⁵⁶⁷⁸⁹'[e - 5]}`, 'f-pt')),
+  text(334, 146, 'y', 'f-pt'),
+  text(RX(52), RY(0.215), '√y · R(y)', 'f-sm f-acc'));
+
 // The rank-one toy (Banks, arXiv:2612.09198, section 2.3) on the lemniscate: for orders
 // a = 1, 5, ..., 121, natural logs of a!, of |A_a| (the a-th derivative of sl at 0, from
 // sl'' = -2 sl^3), and of the divisor forced by the inert primes p = 3 mod 4,
@@ -152,6 +168,10 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
       title: 'The 2026 proof, part 1: a one-sided bound on inert primes',
       claim: r`To prove RH it suffices to bound **from above** one smoothed sum over the odd powers of primes that stay **inert** in an imaginary quadratic field $K = \mathbb{Q}(\sqrt{-d})$: its remainder must be at most $y^{-1/2 + \varepsilon}$.`,
       cited: r`Landau 1905; Rubinstein, An outline of the shortened proof of the Riemann hypothesis (v1.5.7, 29 Nov 2026), Steps 1–4`,
+      figure: {
+        svgs: [remFig],
+        caption: r`The actual sum, for $Q = 18480$ and $d = 9239$: $\sqrt y\,R(y)$ for $y$ from $10^5$ to $10^9$, computed from the 535,919 weighted prime powers $n \equiv 1 \pmod Q$ below $10^{11}$, which also fix the constant ($c_d \approx -0.0037218$). It stays between $0$ and $0.25$, so $R(y)$ shrinks like $y^{-1/2}$, as the proof's bound requires. A zero of $\zeta$ at $\beta + i\gamma$ with $\beta \gt \frac12$, not hidden by the twists, would make it swing with amplitude growing like $y^{\beta - 1/2}$, without limit.`,
+      },
       why: r`A zero $\rho = \beta + i\gamma$ with $\beta \gt \frac12$ makes $\psi(x) - x$ oscillate with amplitude about $x^\beta$ in **both** directions, so excluding the large positive swings already excludes the zero (Landau's positivity lemma). The proof applies this to a weighted prime sum $S_d(y)$ instead of $\psi$.`,
       detail: r`The outline's analytic reduction, which it proves or sketches in classical terms:
 - **The sum.** Fix $Q = 18480 = 2^4\cdot 3\cdot 5\cdot 7\cdot 11$ and a prime $d \equiv 9239 \pmod Q$. Then $S_d(y) = \sum_{n \le y,\ n \equiv 1\,(Q)} \Lambda(n)\,(1 - \chi_d(n))\,(\frac1n - \frac1y)$, where $\chi_d$ is the Legendre symbol mod $d$. The weight $1 - \chi_d$ keeps only odd powers $p^h$ of inert primes (weight $2\log p$) and kills split ones. Its expected value comes from the Prime Number Theorem in progressions; the goal is $R(y) \le y^{-1/2+\varepsilon}$ for the remainder.
@@ -160,7 +180,7 @@ Why it didn't transfer: over $\mathbb{F}_q$ there is a Frobenius map whose eigen
 
 Why inert primes: at an inert prime $p$, Frobenius acts on $K$ as complex conjugation, which is what makes the algebra in part 2 produce divisibility by $p$.`,
       concepts: ['complex', 'primes'],
-      subpaths: ['landau', 'gaussianprimes', 'dirichlet'],
+      subpaths: ['landau', 'fourthpowers', 'gaussianprimes', 'dirichlet'],
       check: {
         prompt: r`Why can a **one-sided** upper bound on a smoothed prime-sum error rule out a zero $\rho = \beta + i\gamma$ with $\beta \gt \frac12$?`,
         options: [
@@ -265,6 +285,7 @@ The analogy with Stepanov's method for curves over $\mathbb{F}_q$ is Alpöge's o
 - **The human-readable side.** Rubinstein's outline proves the analytic reduction and the deduction of the final bound from Theorems A, B and C, and outlines the proofs of A, B and C without proving them: "they are where the length of the Lean development lies". It also reports rebuilding both editions of grh-lean with $Q = 1680$ instead of $18480$, which compile with the same axioms. His longer guide for $\zeta$ alone (265 pages, a working draft) reduces RH to a main inequality and numbered hypotheses that rest on the formal proof. Compared with the original, the shortened proof avoids a Vandiver-type cohomology bound.
 - **Shorter papers, 27 November to 5 December (preprints, none refereed).** Holtz ("The Riemann Hypothesis for humans", about 6 pages) proves only the analytic half: a one-sided bound on the inert-prime sum sampled at fourth powers $j^4$ implies RH. She states that the arithmetic bound "is not derived here". Banks (39 pages) writes the reduction and the final deduction in full, but only outlines Theorems A, B and C, relying for them on the Lean source. Liu (about 700 pages) claims a complete written proof of GRH for Dirichlet $L$-functions that follows Sernau's arrangement and cites only the literature: the first human-readable account of A, B and C, which has not yet been checked by experts.
 - **Audits.** Nielsen argued that the Lean proof is vacuous because a geometry predicate on its route is defined as True. Schiller rebuilt the archive and confirmed both the predicate and the standard axioms, but argued that a trivial intermediate condition cannot make a kernel-checked closed theorem false; the mathematics that forces the zeros onto the line must lie elsewhere, and has not yet been located ("accepted by the kernel, not understood"). Askianakis found that 48 of 58 key steps repeat an earlier published argument, and that rebuilding the whole proof from prior work still hinges on one shared weighted prime-power estimate. Hassanat's Riemann Proof Atlas splits the readable edition into 816 review units, each needing approval from two reviewers; as of 4 December no expert review had been completed.
+- **Beyond Dirichlet: number fields.** On 29 November AxiomMath released a preprint and Lean 4 proof that the Dedekind zeta function of every totally real field, and of every CM field, has no zeros with real part above $\frac12$, building on Alpöge's GRH proof. It is conditional on three published theorems, which enter Lean as axioms: the averaged Colmez formula (Yuan–Zhang) and the Brumer–Stark theorems (Dasgupta–Kakde; Dasgupta–Kakde–Silliman–Wang). Liu claims the same for totally real and CM fields by a different route (arXiv:2612.00545, revised 3 December after a new version of the Dasgupta–Kakde–Silliman–Wang paper). Neither has been refereed.
 - **Still pending.** A conventional, refereed paper presenting the full argument, and the **Clay Mathematics Institute** prize process (publication in a refereed venue, a two-year wait and general acceptance). Terence Tao wrote that the proof "appears to use the full power of modern developments on the Langlands program and arithmetic geometry", and expects digesting it to take time.
 
 A note on sources: this site's walkthroughs were written with the help of AI models, including Claude, the model involved in the proof. Everything in the last five steps is taken from the sources listed below, chiefly Rubinstein's outline and Banks's exposition, not from any model's own knowledge, and the situation is changing day by day.`,
@@ -289,6 +310,7 @@ A note on sources: this site's walkthroughs were written with the help of AI mod
 - **Gaps:** under RH, there is a prime between $x$ and $x + C\sqrt x\log x$ (Cramér). Unconditionally the best known is $x^{0.525}$ (Baker–Harman–Pintz), and the elementary starting point is Bertrand's postulate: a prime before $2x$.
 - **Primes in progressions:** GRH for Dirichlet $L$-functions gives the analogue of the RH error term for primes $\equiv a \pmod q$, and a bound on the least such prime.
 - **Algorithms:** deterministic primality testing via Miller's test (AKS, 2002, already does this unconditionally, but more slowly).
+- **Already in use:** the AxiomMath preprint applies its totally real case, with a published class-group certificate, to show that the Elkies–Klagsbrun–Li elliptic curve has rank exactly $32$, without assuming the Birch–Swinnerton-Dyer conjecture (unrefereed).
 
 None of this depends on how RH is proved, only on its truth, which is why a machine-checked proof matters even before anyone understands it.`,
       concepts: ['primes'],
@@ -308,6 +330,9 @@ None of this depends on how RH is proved, only on its truth, which is why a mach
     { label: 'Eryk Schiller, Does a trivially true predicate invalidate a kernel-checked proof? (arXiv:2611.37492, 27 Nov 2026)', url: 'https://arxiv.org/abs/2611.37492' },
     { label: 'Leonidas Askianakis, Recombining earlier mathematics in an AI-assisted proof (arXiv:2612.00887, 1 Dec 2026)', url: 'https://arxiv.org/abs/2612.00887' },
     { label: 'Ahmad Hassanat, The Riemann Proof Atlas (arXiv:2612.08225, 4 Dec 2026)', url: 'https://arxiv.org/abs/2612.08225' },
+    { label: 'AxiomMath, The extended Riemann hypothesis for Dedekind zeta functions of totally real fields (preprint, 29 Nov 2026)', url: 'https://github.com/AxiomMath/erh-preprint' },
+    { label: 'AxiomMath, erh-totally-real: Lean 4 proof, conditional on three published theorems', url: 'https://github.com/AxiomMath/erh-totally-real' },
+    { label: 'Baiying Liu, On the Extended Riemann Hypothesis for totally real and CM fields (arXiv:2612.00545)', url: 'https://arxiv.org/abs/2612.00545' },
     { label: 'Terence Tao, 20 Nov 2026: Unforced Euler singularity, unforced Navier–Stokes singularity, and the Generalized Riemann Hypothesis', url: 'https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/' },
     { label: "Alpöge's proof of the Riemann hypothesis (Wikipedia)", url: 'https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis' },
     { label: 'Riemann hypothesis (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Riemann_hypothesis' },

@@ -22,6 +22,7 @@ import flt4 from './theorems/flt4.js';
 import vonmangoldt from './theorems/vonmangoldt.js';
 import vonkoch from './theorems/vonkoch.js';
 import landau from './theorems/landau.js';
+import fourthpowers from './theorems/fourthpowers.js';
 import stepanov from './theorems/stepanov.js';
 import gaussianprimes from './theorems/gaussianprimes.js';
 import flt3 from './theorems/flt3.js';
@@ -69,7 +70,7 @@ export const theorems = [
   pythagoras, sqrt2, euclid, fta, cantor, cantorpower, halting, eulerformula, fivecolour, eulerchar, descartes, fundamentalgroup,
   eirrational, fermat, lagrange, cauchy, eisenstein, finitefields, cyclicunits, frobenius, reedsolomon, dvir,
   primes3mod4, quadraticreciprocity, euler, dirichlet, chebyshev, bertrand,
-  triples, flt4, vonmangoldt, vonkoch, landau, stepanov, gaussianprimes, flt3, theta, mertens, pnt, heat, burgers, blackscholes, bvdm, cos, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
+  triples, flt4, vonmangoldt, vonkoch, landau, fourthpowers, stepanov, gaussianprimes, flt3, theta, mertens, pnt, heat, burgers, blackscholes, bvdm, cos, cashdividends, energy, vorticity2d, stretching3d, besicovitch, cordoba, hairbrush,
   flt, langlands, rh, navierstokes, galois, kakeya, fourcolour, poincare, dividends,
 ];
 export const theoremById = Object.fromEntries(theorems.map((t) => [t.id, t]));
@@ -80,7 +81,7 @@ export const labels = {
   fermat: "Fermat's little", lagrange: 'Lagrange', cauchy: 'Cauchy', eisenstein: 'Eisenstein',
   primes3mod4: '3 mod 4', quadraticreciprocity: 'Reciprocity', euler: 'Σ 1/p',
   chebyshev: 'Chebyshev', triples: 'Triples', flt4: 'n = 4', flt3: 'n = 3',
-  vonmangoldt: 'ζ′/ζ', vonkoch: 'ψ → π', landau: 'Landau', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
+  vonmangoldt: 'ζ′/ζ', vonkoch: 'ψ → π', landau: 'Landau', fourthpowers: 'j⁴ criterion', stepanov: 'Stepanov', gaussianprimes: 'ℤ[i] primes', theta: 'Theta & ξ', mertens: 'ζ(1+it) ≠ 0',
   heat: 'Heat', burgers: 'Burgers', blackscholes: 'Black–Scholes', bvdm: 'BVDM', cos: 'COS method', cashdividends: 'Dividends BCH', energy: 'Energy', vorticity2d: '2D vortices', stretching3d: '3D stretching',
   flt: 'Fermat', langlands: 'Langlands', rh: 'Riemann', navierstokes: 'Navier–Stokes', dividends: 'Dividends',
   finitefields: 'GF(256)', cyclicunits: 'Primitive', frobenius: 'Frobenius', reedsolomon: 'QR codes',
