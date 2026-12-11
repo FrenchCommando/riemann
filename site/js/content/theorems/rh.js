@@ -1,4 +1,4 @@
-import { svg, rect, path, text, dot } from '../figures.js';
+import { svg, rect, path, text, dot, line } from '../figures.js';
 
 const r = String.raw;
 
@@ -38,6 +38,29 @@ const chainFig = svg('0 0 400 205', 'Two-box diagram of the 2026 proof engine. U
   text(307, 94, 'm·rem ≤ err', 'f-sm'),
   text(307, 114, 'm ≈ √x, divide by m', 'f-pt'),
   text(307, 134, 'one-sided bound → RH', 'f-sm f-v'));
+
+// The rank-one toy (Banks, arXiv:2612.09198, section 2.3) on the lemniscate: for orders
+// a = 1, 5, ..., 121, natural logs of a!, of |A_a| (the a-th derivative of sl at 0, from
+// sl'' = -2 sl^3), and of the divisor forced by the inert primes p = 3 mod 4,
+// prod p^floor(a p / (p^2 - 1)). Recomputed in test/content.test.mjs.
+export const toyOrders = Array.from({ length: 31 }, (_, i) => 4 * i + 1);
+export const toyFact = [0, 4.8, 12.8, 22.6, 33.5, 45.4, 58, 71.3, 85.1, 99.3, 114, 129.1, 144.6, 160.3, 176.4, 192.7, 209.3, 226.2, 243.3, 260.6, 278.1, 295.8, 313.7, 331.7, 350, 368.4, 386.9, 405.6, 424.5, 443.5, 462.6];
+export const toySize = [0, 2.5, 8, 15.3, 23.8, 33.2, 43.3, 54.1, 65.4, 77.3, 89.5, 102.1, 115.1, 128.4, 142, 155.8, 170, 184.4, 199, 213.8, 228.8, 244.1, 259.5, 275.1, 290.8, 306.8, 322.9, 339.1, 355.5, 372, 388.7];
+export const toyForced = [0, 1.1, 5.2, 8.7, 12.9, 18.9, 26.6, 29.6, 37.7, 40.7, 45.9, 55.1, 66.2, 67.3, 76.8, 82, 89.5, 102.3, 108.8, 117.2, 123.7, 131.2, 139.5, 149.2, 160.1, 163.6, 172.4, 178.1, 184.7, 193.8, 202.5];
+const TX = (a) => 35 + ((a - 1) * 250) / 120, TY = (v) => 178 - v * 0.34;
+const toyPts = (vals) => vals.map((v, i) => [TX(toyOrders[i]), TY(v)]);
+const toyFig = svg('0 0 430 200', 'Four curves against the derivative order a from 1 to 121: log a factorial on top, the actual size log of the absolute value of the a-th lemniscate derivative just below it, a dashed curve at half of log a factorial, and the logarithm of the divisor forced by the primes congruent to 3 mod 4, which runs close to the dashed half curve. Divisibility accounts for only about half of the size',
+  path('M35 178H285M35 178V8', 'f-axis'),
+  line(toyPts(toyFact), 'f-line'),
+  line(toyPts(toySize), 'f-c0'),
+  path(toyPts(toyFact).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${((178 + y) / 2).toFixed(1)}`).join(''), 'f-alt'),
+  line(toyPts(toyForced), 'f-c1'),
+  ...[1, 41, 81, 121].map((a) => text(TX(a), 193, String(a), 'f-pt')),
+  text(160, 193, 'order a', 'f-pt'),
+  text(290, TY(462.6) + 4, 'log a!', 'f-sm f-start'),
+  text(290, TY(388.7) + 4, 'log |Aₐ|', 'f-sm f-acc f-start'),
+  text(290, TY(231.3), '½ log a!', 'f-pt f-start'),
+  text(290, TY(202.5) + 12, 'forced by p ≡ 3 (4)', 'f-pt f-start'));
 
 export default {
   id: 'rh',
@@ -173,9 +196,37 @@ Why inert primes: at an inert prime $p$, Frobenius acts on $K$ as complex conjug
       },
     },
     {
+      title: 'A toy: one derivative, and the missing factor of two',
+      claim: r`For a single derivative $\alpha_j$ of a function with complex multiplication, "divisibility cannot exceed size" already gives an upper bound on the inert-prime sum, $\ \sum_{n \le j}\frac{\Lambda(n)(1 - \chi_d(n))}{n} \le 2\log j + O(1)$, but the truth is $\log j + O(1)$. Seeing why it falls short explains each part of the real proof.`,
+      cited: r`Katz 1975 (divisibility); Banks, The Alpöge–Claude proof of the Riemann hypothesis (arXiv:2612.09198, 5 Dec 2026), §2.3, a heuristic section`,
+      figure: {
+        svgs: [toyFig],
+        caption: r`The lemniscate case, $\alpha_a = A_a = \operatorname{sl}^{(a)}(0)$. Its size $\log|A_a|$ (thick) stays within $a\log\frac{\varpi}{\sqrt2}$ of $\log a!$, set by the nearest pole of $\operatorname{sl}$. The part of $A_a$ forced by the inert primes, $\prod_{p \equiv 3\,(4)} p^{\lfloor ap/(p^2-1)\rfloor}$ (thin, bottom), tracks the dashed curve $\frac12\log a!$: divisibility explains only half of the size. All values are recomputed in the site's tests.`,
+      },
+      why: r`**Size:** a meromorphic function's Taylor series has a finite radius of convergence, so Cauchy's inequality gives $\log|\alpha_j| \le \log j! + O(j)$ at every conjugate. **Divisibility:** at an inert prime $p$ the curve is supersingular, and $\alpha_j$ is divisible by $p$ to the power $j(p^{-1} + p^{-3} + p^{-5} + \cdots)$, up to $O(\log j/\log p)$. If $\alpha_j \ne 0$, the product formula says the total divisibility is at most the size. Since $\Lambda(n)(1 - \chi_d(n))$ is $2\log p$ at odd powers of inert primes and $0$ at split primes and even powers (the ramified prime $d$ aside), that reads $j\sum_{n \le j}\frac{\Lambda(n)(1-\chi_d(n))}{n} \le 2\log j! + O(j)$; divide by $j$.`,
+      detail: r`The toy fails in three ways, and each failure is a part of the actual proof:
+- **A factor of two.** Mertens' theorem gives $\log j$, not $2\log j$: divisibility accounts for only half of the size, as the figure shows. The fix is theta functions in **several variables**, which grow like a Gaussian, so their derivatives are about $\sqrt{j!}$ rather than $j!$, and still keep the full divisibility. (A one-variable theta function shrinks enough but loses half the divisibility.)
+- **Is $\alpha_j \ne 0$?** Nothing is known about that, and the product formula says nothing about $0$. The proof replaces the single number by a **lattice** and nonvanishing by a lower bound on its covolume: Theorem C.
+- **No saving.** Even with the constants matched, the error in the prime sum is multiplied by $j$, and so is the error $O(j)$: nothing is gained. Weights at partner places remove the loss in the exponents, and a chain of $m$ theta lifts multiplies the prime-sum error by $m$ but leaves the others alone. That is the next step.
+
+This is Chebyshev's principle at its simplest: the binomial coefficient of Erdős's proof of Bertrand's postulate replaced by one CM derivative.`,
+      concepts: ['primes', 'curves'],
+      subpaths: ['chebyshev', 'bertrand'],
+      check: {
+        prompt: r`In the one-derivative toy, why is the bound $2\log j$ rather than the true $\log j$?`,
+        options: [
+          r`The divisibility forced by the inert primes accounts for only about half of the derivative's size`,
+          r`Because Cauchy's inequality only bounds even derivatives`,
+          r`Because the product formula is off by a factor of two`,
+        ],
+        answer: 0,
+        explain: r`Size is about $\log j!$, forced divisibility about $\frac12\log j!$, and the bound is the ratio. Several-variable theta functions shrink the size to about $\frac12\log j!$ while keeping the divisibility, so the two match.`,
+      },
+    },
+    {
       title: 'Part 3: one main term, cancelled; m lifts give the square root',
       claim: r`Three theorems of the Lean development bound the same determinant relative to one enormous main term $h$: Theorems A and B from above by about $D(h - m\cdot\text{rem})$, Theorem C from below by $D(h - \text{error})$. $h$ cancels without ever being evaluated, leaving $m\cdot\text{rem} \le \text{error}$. A chain of $m \asymp \sqrt x$ theta lifts then gives the exponent $\frac12$.`,
-      cited: r`Rubinstein's outline, Steps 9–14 (Theorems A, B and C are stated and their proofs outlined there; they rest on the formal proof); Sernau et al., grh-lean (25 Nov 2026)`,
+      cited: r`Rubinstein's outline, Steps 9–14 (Theorems A, B and C are stated and their proofs outlined there; they rest on the formal proof); Sernau et al., grh-lean (25 Nov 2026); Alpöge's remarks (20 Nov 2026); Banks, arXiv:2612.09198, §2.2 and §9`,
       figure: {
         svgs: [chainFig],
         caption: r`The engine as Rubinstein's outline describes it: upper bounds from short lifts (A, B) and a lower bound from the product formula (C) share the main term $h$. Subtracting cancels $h$; with $m \asymp \sqrt x$ lifts, dividing by $m$ gives the one-sided bound of part 1.`,
@@ -188,7 +239,9 @@ Why inert primes: at an inert prime $p$, Frobenius acts on $K$ as complex conjug
 
 The lifts run along a chain of unitary groups, and a **seesaw identity** turns them into finite matrices of theta derivatives whose size and divisibility are computable. Replacing $Q$ by $Q$ times a modulus gives GRH for every Dirichlet $L$-function the same way.
 
-An analogy, ours rather than the outline's: in Stepanov's method for curves over $\mathbb{F}_q$, an auxiliary polynomial vanishing to order $m$ at each point gains $m$ times, and dividing by $m$ lands on $\sqrt q$. Here the $m$ lifts play that part.`,
+The analogy with Stepanov's method for curves over $\mathbb{F}_q$ is Alpöge's own: an auxiliary polynomial vanishing to order $m$ at each point gains $m$ times, and dividing by $m$ lands on $\sqrt q$. Here each theta lift plays the part of one order of vanishing. Alpöge singles out Claude's suggestion of a chain of about $\sqrt X$ lifts, for a prime sum of length $X$, as the one line that should astonish mathematicians.
+
+**Why $m$ stops at $\sqrt x$, and why that is the best possible.** Banks locates the limit: in Theorem C each of the $m$ lifts pays a $p$-adic loss proportional to $m$, for a total of order $m^2$ against a budget of order $x$. He also proves, classically, that no bound $|R(x)| \le A x^{-\theta}$ with $\theta \gt \frac12$ can hold: by Landau's lemma the zeros on the line, through the twists, make $\sqrt x\,R(x)$ swing by a fixed amount infinitely often. For the one-sided bound alone the same holds unless some twist vanishes at $s = \frac12$ in an unexpected way. So, short of such a zero, the exponent $\frac12$ from about $\sqrt x$ lifts is the best that any argument through this prime sum can give.`,
       concepts: ['primes', 'curves'],
       subpaths: ['theta', 'stepanov'],
       check: {
@@ -214,7 +267,7 @@ An analogy, ours rather than the outline's: in Stepanov's method for curves over
 - **Audits.** Nielsen argued that the Lean proof is vacuous because a geometry predicate on its route is defined as True. Schiller rebuilt the archive and confirmed both the predicate and the standard axioms, but argued that a trivial intermediate condition cannot make a kernel-checked closed theorem false; the mathematics that forces the zeros onto the line must lie elsewhere, and has not yet been located ("accepted by the kernel, not understood"). Askianakis found that 48 of 58 key steps repeat an earlier published argument, and that rebuilding the whole proof from prior work still hinges on one shared weighted prime-power estimate. Hassanat's Riemann Proof Atlas splits the readable edition into 816 review units, each needing approval from two reviewers; as of 4 December no expert review had been completed.
 - **Still pending.** A conventional, refereed paper presenting the full argument, and the **Clay Mathematics Institute** prize process (publication in a refereed venue, a two-year wait and general acceptance). Terence Tao wrote that the proof "appears to use the full power of modern developments on the Langlands program and arithmetic geometry", and expects digesting it to take time.
 
-A note on sources: this site's walkthroughs were written with the help of AI models, including Claude, the model involved in the proof. Everything in the last four steps is taken from the sources listed below, chiefly Rubinstein's outline, not from any model's own knowledge, and the situation is changing day by day.`,
+A note on sources: this site's walkthroughs were written with the help of AI models, including Claude, the model involved in the proof. Everything in the last five steps is taken from the sources listed below, chiefly Rubinstein's outline and Banks's exposition, not from any model's own knowledge, and the situation is changing day by day.`,
       concepts: [],
       check: {
         prompt: r`What does the Lean certification of grh-lean establish?`,

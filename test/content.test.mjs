@@ -27,6 +27,7 @@ import { divides as bertrandDivides, chain as bertrandChain } from '../site/js/c
 import { counts as mod4Counts } from '../site/js/content/theorems/dirichlet.js';
 import { thetaRatio, piRatio } from '../site/js/content/theorems/pnt.js';
 import { rimCls } from '../site/js/content/theorems/fourcolour.js';
+import { toyOrders, toyFact, toySize, toyForced } from '../site/js/content/theorems/rh.js';
 import { reduceDividends3 } from '../site/js/content/theorems/cashdividends.js';
 import { abelCheck } from '../site/js/content/theorems/vonkoch.js';
 
@@ -526,6 +527,45 @@ test('Lemniscate sine: derivatives 1, −12, 3024, −4390848 and divisibility b
       assert.ok(multiplicity(A[a] < 0n ? -A[a] : A[a], p) >= need, `p = ${p}, a = ${a}`);
     }
   }
+});
+
+test('RH toy: lemniscate size and forced inert-prime divisibility match the figure; divisibility is about half', () => {
+  const top = 121;
+  const fact = [1n]; for (let k = 1n; k <= BigInt(top); k++) fact.push(fact.at(-1) * k);
+  const choose = (n, k) => fact[n] / (fact[k] * fact[n - k]);
+  // sl'' = −2 sl³ via two binomial convolutions: square, then cube.
+  const A = [0n, 1n], square = [];
+  for (let k = 0; k + 2 <= top; k++) {
+    let sq = 0n; for (let i = 0; i <= k; i++) sq += choose(k, i) * A[i] * A[k - i];
+    square.push(sq);
+    let cube = 0n; for (let i = 0; i <= k; i++) cube += choose(k, i) * A[i] * square[k - i];
+    A.push(-2n * cube);
+  }
+  assert.equal(A[13], -4390848n);
+  const logAbs = (big) => {
+    const digits = (big < 0n ? -big : big).toString();
+    const lead = Math.min(15, digits.length - 1);
+    return (digits.length - 1 - lead) * Math.LN10 + Math.log(Number(digits.slice(0, lead + 1)));
+  };
+  const isPrime = sieve(top);
+  const inert = Array.from({ length: top + 1 }, (_, p) => p).filter((p) => p % 4 === 3 && isPrime(p));
+  const near = (got, want, label) => assert.ok(Math.abs(got - want) <= 0.051, `${label}: ${got} vs ${want}`);
+  toyOrders.forEach((a, i) => {
+    near(logAbs(fact[a]), toyFact[i], `log ${a}!`);
+    near(logAbs(A[a]), toySize[i], `log |A_${a}|`);
+    let forced = 0;
+    for (const p of inert) {
+      const need = Math.floor((a * p) / (p * p - 1));
+      assert.ok(multiplicity(A[a] < 0n ? -A[a] : A[a], p) >= need, `p = ${p}, a = ${a}`);
+      forced += need * Math.log(p);
+    }
+    near(forced, toyForced[i], `forced, a = ${a}`);
+    // Size sits within a·log(ϖ/√2) of log a!: the nearest pole of sl is at distance ϖ/√2 ≈ 1.854.
+    if (a >= 41) assert.ok(Math.abs(toyFact[i] - toySize[i] - a * Math.log(1.8541)) < 2 * Math.log(a), `radius, a = ${a}`);
+  });
+  // The figure's point: forced divisibility is close to half the size bound, not all of it.
+  const last = toyOrders.length - 1;
+  assert.ok(Math.abs(toyForced[last] / toyFact[last] - 0.5) < 0.08);
 });
 
 test('Descartes and χ: Platonic defects add to 4π, and the glued 3 × 3 torus grid has χ = 0', () => {
